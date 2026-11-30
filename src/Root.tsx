@@ -5,6 +5,9 @@ import { VID_003, VID_003_DURATION } from "./shorts/VID_003";
 import { VID_003_A } from "./shorts/VID_003_A";
 import { VID_003_B } from "./shorts/VID_003_B";
 import { VID_003_C } from "./shorts/VID_003_C";
+import { VID_003_D } from "./shorts/VID_003_D";
+import { VID_003_E } from "./shorts/VID_003_E";
+import { VID_003_F } from "./shorts/VID_003_F";
 import { DURATION } from "./shorts/beats_003";
 import { FPS, H, W } from "./theme";
 
@@ -18,5 +21,8 @@ export const Root: React.FC = () => (
     <Composition id="VID-003-A" component={VID_003_A} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
     <Composition id="VID-003-B" component={VID_003_B} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
     <Composition id="VID-003-C" component={VID_003_C} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="VID-003-D" component={VID_003_D} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="VID-003-E" component={VID_003_E} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="VID-003-F" component={VID_003_F} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
   </>
 );
