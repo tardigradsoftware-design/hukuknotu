@@ -25,3 +25,20 @@ export const MascotSheet: React.FC = () => (
     ))}
   </AbsoluteFill>
 );
+
+import { Kalem, KExpr } from "./Kalem";
+const KX: [KExpr, string, number, number][] = [["normal", "Normal", 0, 0], ["mutlu", "Konuşuyor", 0.8, 0], ["saskin", "Şaşkın", 0, 0], ["ciddi", "Ciddi / uyarı", 0, 0], ["goz-kirp", "Göz kırpıp el sallıyor", 0, 1]];
+export const KalemSheet: React.FC = () => (
+  <AbsoluteFill style={{ background: "#FAFAF7", backgroundImage: "radial-gradient(rgba(20,24,43,0.1) 2px, transparent 2.5px)", backgroundSize: "36px 36px", fontFamily: "InterDisplay, Inter, sans-serif" }}>
+    <div style={{ position: "absolute", left: 60, top: 50, fontWeight: 900, fontSize: 60, color: "#14182B" }}>Kalem · Hukuk Notu maskotu</div>
+    <div style={{ position: "absolute", left: 40, top: 150 }}><Kalem size={420} expr="mutlu" wave={1} mouth={0.5} /></div>
+    <div style={{ position: "absolute", left: 520, top: 170, display: "grid", gridTemplateColumns: "repeat(3, 250px)", rowGap: 20 }}>
+      {KX.map(([e, l, m, w], k) => (
+        <div key={k} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <Kalem size={180} expr={e} mouth={m} wave={w} />
+          <div style={{ fontFamily: "Inter, sans-serif", fontWeight: 600, fontSize: 24, color: "#6B7280", marginTop: 6 }}>{l}</div>
+        </div>
+      ))}
+    </div>
+  </AbsoluteFill>
+);
