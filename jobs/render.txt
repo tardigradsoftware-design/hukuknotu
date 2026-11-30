@@ -3,3 +3,5 @@ KALEM-DEMO draft
 MIX-VID-003 draft
 MIX-VID-008 draft
 MIX-VID-008 draft
+MIX-VID-008-HARD draft
+MIX-VID-008-SOFT draft

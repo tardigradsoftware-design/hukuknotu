@@ -34,7 +34,11 @@ export type Beat = {
   word?: string;
 };
 
-export type Plan = { id: string; seed?: number; accent?: string; mascot?: "yok" | "papyon" | "kep"; beats: Beat[] };
+export type Plan = {
+  id: string; seed?: number; accent?: string; mascot?: "yok" | "papyon" | "kep"; beats: Beat[];
+  /** Stil değişiminde geçiş: "soft" = her zaman portal (yumuşak), "hard" = her zaman sert kesme. Boş: stil değişince portal, değişmezse sert kesme. */
+  transition?: "soft" | "hard";
+};
 
 export type SWord = Word & { f0: number; f1: number };
 

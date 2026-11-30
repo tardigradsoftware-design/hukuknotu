@@ -94,11 +94,14 @@ const Hud: React.FC<{ total: number; beats: Resolved[]; ac: string; right: boole
   );
 };
 
+const isPortal = (plan: Plan, beats: Resolved[], k: number) =>
+  k > 0 && (plan.transition === "hard" ? false : plan.transition === "soft" ? true : beats[k - 1].st !== beats[k].st);
+
 /** Sahne tipine göre otomatik efekt listesi */
-const autoCues = (beats: Resolved[]): Cue[] => {
+const autoCues = (plan: Plan, beats: Resolved[]): Cue[] => {
   const c: Cue[] = [];
   beats.forEach((b, k) => {
-    const portal = k > 0 && beats[k - 1].st !== b.st;
+    const portal = isPortal(plan, beats, k);
     if (k > 0) c.push({ at: b.from, name: portal ? "whoosh" : "cut", vol: portal ? 0.45 : 0.8 });
     const key = `${b.st}.${b.sc}`;
     b.cues.forEach((q, i) => {
@@ -130,14 +133,14 @@ export const Mix: React.FC<MixData> = ({ plan, timing, audio }) => {
     <AbsoluteFill style={{ background: "#fff" }}>
       {beats.map((b, k) => (
         <Sequence key={k} from={b.from} durationInFrames={Math.max(1, b.to - b.from)}>
-          <Enter portal={k > 0 && beats[k - 1].st !== b.st}><Scene b={b} ac={ac} seed={seed} /></Enter>
+          <Enter portal={isPortal(plan, beats, k)}><Scene b={b} ac={ac} seed={seed} /></Enter>
         </Sequence>
       ))}
       <Caption words={words} beats={beats} ac={ac} />
       <Hud total={total} beats={beats} ac={ac} right={rnd(seed, 2) > 0.5} />
       {plan.mascot !== undefined && <KalemActor cues={autoMascot(beats)} audio={audio} size={330} outfit={plan.mascot} />}
       <Audio src={staticFile(audio)} playbackRate={SPEED} />
-      <Sfx cues={autoCues(beats)} master={0.3} />
+      <Sfx cues={autoCues(plan, beats)} master={0.3} />
     </AbsoluteFill>
   );
 };
