@@ -3,6 +3,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, random, spring } from "remotion";
 import { clamp } from "../lib/anim";
+import { Kalem } from "../mascot/Kalem";
 import { FPS } from "../theme";
 import type { Resolved } from "./plan";
 
@@ -17,7 +18,7 @@ const expo = Easing.bezier(0.16, 1, 0.3, 1);
 const io = (f: number, a: number, b: number, e = expo) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
 const sp = (f: number, at: number, d = 13, s = 150) => spring({ frame: f - at, fps: FPS, config: { damping: d, stiffness: s, mass: 0.8 } });
 
-export type SceneProps = { b: Resolved; f: number; ac: string; seed: number };
+export type SceneProps = { b: Resolved; f: number; ac: string; seed: number; mo: "yok" | "papyon" | "kep" };
 const dur = (b: Resolved) => b.to - b.from;
 const cue = (b: Resolved, i: number) => b.cues[i] ?? Math.round((i / Math.max(1, (b.t?.length ?? 1))) * dur(b) * 0.7);
 const clean = (s: string) => s.replace(/^~/, "");
@@ -143,13 +144,14 @@ export const Paper: React.FC<{ f: number }> = ({ f }) => (
   </AbsoluteFill>
 );
 /** "Kalemim çiziyor" izlenimi: aktif çizim/yazımın ucunda beliren küçük tükenmez kalem. */
-const Pen: React.FC<{ p: number; rot?: number }> = ({ p, rot = 52 }) =>
+/** Çizen bizzat maskotun kendisi (minik hali) — ucu (alt tarafı) kâğıda değerek yazıyor, el değil. */
+const Pen: React.FC<{ p: number; rot?: number; outfit?: "yok" | "papyon" | "kep" }> = ({ p, rot = 52, outfit = "papyon" }) =>
   p > 0.015 && p < 0.99 ? (
-    <svg width="40" height="40" viewBox="0 0 40 40" style={{ position: "absolute", left: 0, top: "50%", transform: `translate(-6px,-50%) rotate(${rot}deg)`, pointerEvents: "none" }}>
-      <rect x="16" y="2" width="8" height="24" rx="3" fill="#1D3A8A" />
-      <path d="M16 26 L24 26 L20 36 Z" fill="#1A1A1A" />
-      <rect x="16" y="2" width="8" height="6" rx="2" fill="#E03131" />
-    </svg>
+    <div style={{ position: "absolute", left: -8, top: "50%", width: 0, height: 0, transformOrigin: "0 0", transform: `rotate(${rot - 90}deg)` }}>
+      <div style={{ position: "absolute", left: -46, top: -108, transformOrigin: "50% 100%" }}>
+        <Kalem size={108} outfit={outfit} bust tilt={0} expr="ciddi" L={{ x: 30, y: 60, r: -10, s: "yumruk" }} R={{ x: 78, y: 60, r: 10, s: "yumruk" }} />
+      </div>
+    </div>
   ) : null;
 
 const Hand: React.FC<{ p: number; size: number; c?: string; rot: number; hi?: number; children: string; strike?: number }> = ({ p, size, c = BLUE, rot, hi, children, strike }) => (
@@ -167,7 +169,7 @@ const tipOn = (pts: [number, number][], p: number) => {
   return { x: ax + (bx - ax) * f, y: ay + (by - ay) * f, rot: (Math.atan2(by - ay, bx - ax) * 180) / Math.PI };
 };
 
-const BNote: React.FC<SceneProps> = ({ b, f, ac, seed }) => {
+const BNote: React.FC<SceneProps> = ({ b, f, ac, seed, mo }) => {
   const lines = b.t ?? [];
   const size = lines.length > 3 ? 112 : 136;
   const gap = size * 1.45;
@@ -196,7 +198,7 @@ const BNote: React.FC<SceneProps> = ({ b, f, ac, seed }) => {
   );
 };
 
-const BSteps: React.FC<SceneProps> = ({ b, f, ac, seed }) => {
+const BSteps: React.FC<SceneProps> = ({ b, f, ac, seed, mo }) => {
   const items = b.t ?? [];
   const gap = 260;
   const top = 980 - (items.length * gap) / 2;
@@ -229,7 +231,7 @@ const BSteps: React.FC<SceneProps> = ({ b, f, ac, seed }) => {
         return (
           <React.Fragment key={i}>
             {penP > 0.015 && penP < 0.985 && (
-              <div style={{ position: "absolute", left: tip.x, top: tip.y }}><Pen p={0.5} rot={tip.rot + 90} /></div>
+              <div style={{ position: "absolute", left: tip.x, top: tip.y }}><Pen p={0.5} rot={tip.rot + 90} outfit={mo} /></div>
             )}
             <div style={{ position: "absolute", left: 310, top: y - 14 }}>
               <Hand p={io(f, a - 2, a + 12, Easing.linear)} size={fit(clean(it), 104, 1400)} rot={j(`s${seed}${i}`, 3)} c={off ? GRAY : BLUE} strike={off ? io(f, a + 12, a + 20) : undefined}>{clean(it)}</Hand>

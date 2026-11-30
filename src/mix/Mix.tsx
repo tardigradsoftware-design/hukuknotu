@@ -24,6 +24,11 @@ const autoMascot = (beats: Resolved[], seed: number): MCue[] => {
   const out: MCue[] = [];
   let lastI = -1;
   beats.forEach((b, k) => {
+    // B.note/B.steps'te yazan zaten kendisi (minik, kâğıdın üstünde) — büyük hali o anda sahneden çekilir
+    if (b.st === "B" && (b.sc === "note" || b.sc === "steps")) {
+      out.push({ at: b.from + 2, g: "idle", e: "normal", x: 0, y: 2200, s: 0.4 });
+      return;
+    }
     // bir önceki duraktan farklı bir noktaya geç (gezinme hissi)
     let i = Math.floor(rnd(seed, 50 + k) * SPOTS.length);
     if (i === lastI) i = (i + 1) % SPOTS.length;
@@ -54,10 +59,10 @@ const Enter: React.FC<{ portal: boolean; children: React.ReactNode }> = ({ porta
   );
 };
 
-const Scene: React.FC<{ b: Resolved; ac: string; seed: number }> = ({ b, ac, seed }) => {
+const Scene: React.FC<{ b: Resolved; ac: string; seed: number; mo: "yok" | "papyon" | "kep" }> = ({ b, ac, seed, mo }) => {
   const f = useCurrentFrame();
   const C = SCENES[`${b.st}.${b.sc}`] ?? SCENES["A.hook"];
-  return <C b={b} f={f} ac={ac} seed={seed} />;
+  return <C b={b} f={f} ac={ac} seed={seed} mo={mo} />;
 };
 
 const Caption: React.FC<{ words: SWord[]; beats: Resolved[]; ac: string }> = ({ words, beats, ac }) => {
@@ -140,7 +145,7 @@ export const Mix: React.FC<MixData> = ({ plan, timing, audio }) => {
     <AbsoluteFill style={{ background: "#fff" }}>
       {beats.map((b, k) => (
         <Sequence key={k} from={b.from} durationInFrames={Math.max(1, b.to - b.from)}>
-          <Enter portal={isPortal(plan, beats, k)}><Scene b={b} ac={ac} seed={seed} /></Enter>
+          <Enter portal={isPortal(plan, beats, k)}><Scene b={b} ac={ac} seed={seed} mo={plan.mascot ?? "papyon"} /></Enter>
         </Sequence>
       ))}
       <Caption words={words} beats={beats} ac={ac} />
