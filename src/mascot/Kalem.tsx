@@ -5,7 +5,8 @@
 import React from "react";
 
 export type KExpr = "normal" | "saskin" | "goz-kirp" | "ciddi" | "mutlu";
-type P = { expr?: KExpr; mouth?: number; blink?: number; wave?: number; tilt?: number; size?: number; outline?: boolean };
+export type Outfit = "yok" | "papyon" | "cuppe";
+type P = { outfit?: Outfit; expr?: KExpr; mouth?: number; blink?: number; wave?: number; tilt?: number; size?: number; outline?: boolean };
 
 const OUT = "#0A0A0C";
 
@@ -28,7 +29,7 @@ const Glove: React.FC<{ x: number; y: number; r?: number; open?: boolean }> = ({
   </g>
 );
 
-export const Kalem: React.FC<P> = ({ expr = "normal", mouth = 0, blink = 0, wave = 0, tilt = 8, size = 400, outline = false }) => {
+export const Kalem: React.FC<P> = ({ outfit = "yok", expr = "normal", mouth = 0, blink = 0, wave = 0, tilt = 8, size = 400, outline = false }) => {
   const cx = 200, ey = 150;
   const er = expr === "saskin" ? 27 : 23, ery = (expr === "saskin" ? 31 : 27) * (1 - blink * 0.93);
   const open = Math.max(mouth, expr === "saskin" ? 0.55 : expr === "mutlu" ? 0.45 : 0);
@@ -49,6 +50,7 @@ export const Kalem: React.FC<P> = ({ expr = "normal", mouth = 0, blink = 0, wave
         <linearGradient id="kBlack" x1="0" x2="1"><stop offset="0" stopColor="#3B3D44" /><stop offset="0.22" stopColor="#1A1B20" /><stop offset="0.7" stopColor="#0E0F12" /><stop offset="1" stopColor="#2A2C33" /></linearGradient>
         <linearGradient id="kGold" x1="0" x2="1"><stop offset="0" stopColor="#B07A1E" /><stop offset="0.35" stopColor="#FFE08A" /><stop offset="0.6" stopColor="#E3A93A" /><stop offset="1" stopColor="#9C6614" /></linearGradient>
         <linearGradient id="kSilver" x1="0" x2="1"><stop offset="0" stopColor="#8E949D" /><stop offset="0.4" stopColor="#F5F6F8" /><stop offset="1" stopColor="#7D838C" /></linearGradient>
+        <linearGradient id="kRobe" x1="0" x2="1"><stop offset="0" stopColor="#3A3D4A" /><stop offset="0.5" stopColor="#1E2029" /><stop offset="1" stopColor="#2E3140" /></linearGradient>
         <radialGradient id="kFace" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stopColor="#4A4C55" /><stop offset="1" stopColor="#1A1B20" stopOpacity="0" /></radialGradient>
       </defs>
       <ellipse cx={200} cy={642} rx={90} ry={12} fill="rgba(10,10,12,0.16)" />
@@ -91,12 +93,26 @@ export const Kalem: React.FC<P> = ({ expr = "normal", mouth = 0, blink = 0, wave
           <path d={expr === "ciddi" ? `M${cx - 18} 202 L${cx + 18} 200` : `M${cx - 24} 194 Q${cx} 218 ${cx + 24} 194`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" />
         )}
         {/* papyon */}
-        <g transform="translate(200 232)">
+        {outfit === "papyon" && <g transform="translate(200 232)">
           <path d="M-8 0 L-46 -20 Q-54 0 -46 20 Z" fill="#17181C" stroke="#9CA0AA" strokeWidth={4} strokeLinejoin="round" />
           <path d="M8 0 L46 -20 Q54 0 46 20 Z" fill="#17181C" stroke="#9CA0AA" strokeWidth={4} strokeLinejoin="round" />
           <rect x={-10} y={-10} width={20} height={20} rx={6} fill="#26282E" stroke="#9CA0AA" strokeWidth={4} />
           <circle cx={-28} cy={-4} r={2.5} fill="#8A8E98" /><circle cx={30} cy={3} r={2.5} fill="#8A8E98" />
-        </g>
+        </g>}
+        {/* cüppe */}
+        {outfit === "cuppe" && (
+          <g>
+            <path d={`M150 ${armY} Q${110 - wave * 20} ${armY + 10 - wave * 60} ${hx + 8} ${hy + 24}`} stroke={OUT} strokeWidth={46} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray="0.72 1" />
+            <path d={`M150 ${armY} Q${110 - wave * 20} ${armY + 10 - wave * 60} ${hx + 8} ${hy + 24}`} stroke="url(#kRobe)" strokeWidth={38} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray="0.72 1" />
+            <path d={`M250 ${armY + 20} Q300 ${armY + 40} 286 ${armY + 92}`} stroke={OUT} strokeWidth={46} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray="0.7 1" />
+            <path d={`M250 ${armY + 20} Q300 ${armY + 40} 286 ${armY + 92}`} stroke="url(#kRobe)" strokeWidth={38} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray="0.7 1" />
+            <path d="M134 262 L266 262 L300 478 Q200 500 100 478 Z" fill="url(#kRobe)" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+            {[150, 175, 225, 250].map((x, i) => <path key={i} d={`M${x} 290 Q${x + (i < 2 ? -8 : 8)} 400 ${x + (i < 2 ? -20 : 20)} 480`} stroke="rgba(255,255,255,0.07)" strokeWidth={4} fill="none" />)}
+            <path d="M178 264 L170 488 L192 490 L196 266 Z" fill="#7A1E2E" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+            <path d="M222 264 L230 488 L208 490 L204 266 Z" fill="#7A1E2E" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+            <path d="M172 262 L200 300 L228 262 Z" fill="#F4F1EA" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+          </g>
+        )}
         {/* eldivenler */}
         <Glove x={hx} y={hy} r={-18 + wave * 8} open />
         <Glove x={290} y={armY + 100} r={10} open={false} />

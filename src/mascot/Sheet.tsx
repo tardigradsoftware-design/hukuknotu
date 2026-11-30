@@ -42,3 +42,17 @@ export const KalemSheet: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+export const KalemSheet2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#FAFAF7", backgroundImage: "radial-gradient(rgba(20,24,43,0.1) 2px, transparent 2.5px)", backgroundSize: "36px 36px", fontFamily: "InterDisplay, Inter, sans-serif" }}>
+    {[{ o: "yok" as const, t: "Sade (papyonsuz)", x: 40 }, { o: "cuppe" as const, t: "Cüppeli", x: 680 }].map((v) => (
+      <div key={v.o} style={{ position: "absolute", left: v.x, top: 40, width: 600 }}>
+        <div style={{ fontWeight: 900, fontSize: 48, color: "#14182B", textAlign: "center" }}>{v.t}</div>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}><Kalem outfit={v.o} size={330} expr="mutlu" wave={1} mouth={0.5} /></div>
+        <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 10 }}>
+          {(["normal", "saskin", "ciddi"] as const).map((e) => <Kalem key={e} outfit={v.o} size={150} expr={e} />)}
+        </div>
+      </div>
+    ))}
+  </AbsoluteFill>
+);
