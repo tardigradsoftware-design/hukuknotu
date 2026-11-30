@@ -1,6 +1,7 @@
 import React from "react";
 import { Sequence, useCurrentFrame } from "remotion";
 import { mix, sp } from "../lib/anim";
+import { C } from "../theme";
 
 /** Sahne kabı: giriş (yay + bulanıklık) ve çıkış (büyüme + bulanıklık) geçişleri. */
 export const Scene: React.FC<{
@@ -43,10 +44,11 @@ export const Stage: React.FC<{ children: React.ReactNode; style?: React.CSSPrope
   </div>
 );
 
-export const glass: React.CSSProperties = {
-  background: "linear-gradient(160deg, rgba(255,255,255,0.085), rgba(255,255,255,0.025))",
-  border: "1px solid rgba(255,255,255,0.12)",
-  borderRadius: 44,
-  boxShadow: "0 40px 120px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)",
-  backdropFilter: "blur(18px)",
-};
+/** Kart yüzeyi — temaya göre (cam / beyaz kart / editoryal çerçeve) */
+export const glass = (): React.CSSProperties => ({
+  background: C.glassBg,
+  border: `${C.borderW}px solid ${C.glassBorder}`,
+  borderRadius: C.radius,
+  boxShadow: C.glassShadow,
+  backdropFilter: C.pattern === "hatch" ? undefined : "blur(18px)",
+});

@@ -14,13 +14,13 @@ import { Scene, Stage, glass } from "../components/Scene";
 import { Cue, Sfx } from "../components/Sfx";
 import { clamp, mix, ramp, sp } from "../lib/anim";
 import { makeT, Timing } from "../lib/timing";
-import { C, F } from "../theme";
+import { applyTheme, C, F } from "../theme";
 
 const T = makeT(timing as Timing);
 const s = T.s;
 export const VID_003_DURATION = T.total + 24; // marka kapanışı için kısa kuyruk
 
-const label: React.CSSProperties = { fontFamily: F.ui, fontWeight: 700, fontSize: 30, letterSpacing: 5, textTransform: "uppercase", color: C.gold };
+const label = (): React.CSSProperties => ({ fontFamily: F.ui, fontWeight: 700, fontSize: 30, letterSpacing: 5, textTransform: "uppercase", color: C.gold });
 
 // ── Sahne A: Kredi başvurusu onaylanır ───────────────────────────────
 const A: React.FC<{ l: number }> = ({ l }) => {
@@ -29,19 +29,19 @@ const A: React.FC<{ l: number }> = ({ l }) => {
   const ok = sp(l, s(2) - s(0) + 6, 11, 240);
   return (
     <Stage style={{ perspective: 1400 }}>
-      <div style={{ ...glass, width: 820, padding: 56, transform: `rotateX(${tilt}deg)` }}>
+      <div style={{ ...glass(), width: 820, padding: 56, transform: `rotateX(${tilt}deg)` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
           <div style={{ width: 110, height: 110, borderRadius: 30, background: `${C.gold}1F`, display: "grid", placeItems: "center", border: `1px solid ${C.gold}55` }}>
             <Bank size={70} color={C.gold} draw={ramp(l, 0, 20)} />
           </div>
           <div>
-            <div style={label}>Kredi başvurusu</div>
+            <div style={label()}>Kredi başvurusu</div>
             <div style={{ fontFamily: F.display, fontWeight: 800, fontSize: 56, color: C.ink, marginTop: 6 }}>İhtiyaç Kredisi</div>
           </div>
         </div>
         <div style={{ marginTop: 50, fontFamily: F.ui, fontSize: 30, color: C.mute }}>Tutar</div>
         <div style={{ fontFamily: F.display, fontWeight: 900, fontSize: 92, color: C.ink, letterSpacing: 4 }}>₺ ••• •••</div>
-        <div style={{ marginTop: 36, height: 16, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+        <div style={{ marginTop: 36, height: 16, borderRadius: 99, background: C.track, overflow: "hidden" }}>
           <div style={{ height: "100%", width: `${fill * 100}%`, background: `linear-gradient(90deg, ${C.goldDeep}, ${C.gold})`, boxShadow: `0 0 24px ${C.gold}` }} />
         </div>
         <div style={{ marginTop: 40, display: "inline-flex", alignItems: "center", gap: 14, padding: "16px 30px", borderRadius: 99, background: `${C.green}22`, border: `1px solid ${C.green}77`, transform: `scale(${ok})`, opacity: ok }}>
@@ -55,20 +55,20 @@ const A: React.FC<{ l: number }> = ({ l }) => {
 
 // ── Sahne B: Kesinti — binlerce lira ────────────────────────────────
 const Coin: React.FC<{ y: number; o: number }> = ({ y, o }) => (
-  <div style={{ width: 170, height: 46, borderRadius: "50%", background: `linear-gradient(180deg, ${C.gold}, ${C.goldDeep})`, border: "2px solid #F7DDA4", transform: `translateY(${y}px)`, opacity: o, boxShadow: "0 8px 18px rgba(0,0,0,0.5)", marginTop: -22, display: "grid", placeItems: "center", fontFamily: F.display, fontWeight: 900, fontSize: 26, color: "#5A3F12" }}>₺</div>
+  <div style={{ width: 170, height: 46, borderRadius: "50%", background: `linear-gradient(180deg, ${C.coinA}, ${C.coinB})`, border: `2px solid ${C.coinEdge}`, transform: `translateY(${y}px)`, opacity: o, boxShadow: C.shadowSm, marginTop: -22, display: "grid", placeItems: "center", fontFamily: F.display, fontWeight: 900, fontSize: 26, color: C.coinText }}>₺</div>
 );
 const B: React.FC<{ l: number }> = ({ l }) => {
   const cut = ramp(l, 2, 16);
   const stackAt = s(5) - s(3) - 4;
   return (
     <Stage style={{ flexDirection: "column", gap: 70 }}>
-      <div style={{ ...glass, width: 860, padding: "44px 52px", position: "relative", overflow: "hidden" }}>
-        <div style={label}>Kredi dökümü</div>
+      <div style={{ ...glass(), width: 860, padding: "44px 52px", position: "relative", overflow: "hidden" }}>
+        <div style={label()}>Kredi dökümü</div>
         {[
           ["Kredi tutarı", C.ink, false],
           ["Hayat sigortası primi", C.red, true],
         ].map(([t, c, hot], k) => (
-          <div key={k} style={{ marginTop: 28, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 26px", borderRadius: 22, background: hot ? `${C.red}1A` : "rgba(255,255,255,0.04)", border: `1px solid ${hot ? C.red + "66" : C.line}`, transform: `translateX(${hot ? mix(sp(l, 4), 120, 0) : 0}px)`, opacity: hot ? sp(l, 4) : 1 }}>
+          <div key={k} style={{ marginTop: 28, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 26px", borderRadius: 22, background: hot ? `${C.red}1A` : C.soft, border: `1px solid ${hot ? C.red + "66" : C.line}`, transform: `translateX(${hot ? mix(sp(l, 4), 120, 0) : 0}px)`, opacity: hot ? sp(l, 4) : 1 }}>
             <span style={{ fontFamily: F.ui, fontWeight: 600, fontSize: 38, color: c as string }}>{t as string}</span>
             <span style={{ fontFamily: F.display, fontWeight: 900, fontSize: 40, color: c as string }}>{hot ? "− kesinti" : "₺ •••"}</span>
           </div>
@@ -119,7 +119,7 @@ const D: React.FC<{ l: number; base: number }> = ({ l, base }) => {
   const shake = l > s(13) - base && l < s(13) - base + 10 ? (random(l) - 0.5) * 24 : 0;
   return (
     <Stage style={{ flexDirection: "column", transform: `translate(${shake}px, ${shake * 0.6}px)` }}>
-      <div style={{ ...label, fontSize: 40, letterSpacing: 10, color: C.mute, opacity: a, transform: `translateY(${mix(a, 30, 0)}px)` }}>Yasal olarak</div>
+      <div style={{ ...label(), fontSize: 40, letterSpacing: 10, color: C.mute, opacity: a, transform: `translateY(${mix(a, 30, 0)}px)` }}>Yasal olarak</div>
       <div style={{ position: "relative", marginTop: 26 }}>
         <div style={{ fontFamily: F.display, fontWeight: 900, fontSize: 200, letterSpacing: -6, color: C.ink, opacity: b, transform: `scale(${mix(b, 1.3, 1)})`, filter: `blur(${mix(b, 20, 0)}px)` }}>ZORUNLU</div>
         <div style={{ position: "absolute", left: -20, top: "52%", height: 22, width: `${strike * 108}%`, background: C.red, borderRadius: 12, transform: "rotate(-4deg)", boxShadow: `0 0 40px ${C.red}` }} />
@@ -143,7 +143,7 @@ const E: React.FC<{ l: number; base: number }> = ({ l, base }) => {
     transform: `translate(${side * crack * 90}px, ${crack * 40}px) rotate(${side * crack * 9}deg)`,
   });
   const bubble = (
-    <div style={{ ...glass, borderRadius: 60, width: 780, height: 380, display: "grid", placeItems: "center", background: "linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04))" }}>
+    <div style={{ ...glass(), borderRadius: 60, width: 780, height: 380, display: "grid", placeItems: "center", background: C.glassBgStrong }}>
       <div style={{ fontFamily: F.display, fontWeight: 900, fontSize: 150, color: C.ink, letterSpacing: -3, textShadow: `${glitch}px 0 0 ${C.red}, ${-glitch}px 0 0 ${C.blue}` }}>“Mecburi”</div>
     </div>
   );
@@ -152,10 +152,10 @@ const E: React.FC<{ l: number; base: number }> = ({ l, base }) => {
       <div style={{ position: "relative", width: 780, height: 380, transform: `scale(${bub})`, opacity: bub }}>
         <div style={half(-1)}>{bubble}</div>
         <div style={half(1)}>{bubble}</div>
-        <div style={{ position: "absolute", left: 120, bottom: -46, width: 0, height: 0, borderLeft: "40px solid transparent", borderRight: "40px solid transparent", borderTop: "50px solid rgba(255,255,255,0.08)", opacity: 1 - crack }} />
+        <div style={{ position: "absolute", left: 120, bottom: -46, width: 0, height: 0, borderLeft: "40px solid transparent", borderRight: "40px solid transparent", borderTop: `50px solid ${C.glassBorder}`, opacity: 1 - crack }} />
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 22, opacity: sp(l, 0), alignSelf: "flex-start", marginLeft: 150 }}>
-        <div style={{ width: 120, height: 120, borderRadius: 34, background: "rgba(255,255,255,0.06)", border: `1px solid ${C.line}`, display: "grid", placeItems: "center" }}>
+        <div style={{ width: 120, height: 120, borderRadius: 34, background: C.soft, border: `1px solid ${C.line}`, display: "grid", placeItems: "center" }}>
           <Bank size={74} color={C.ink} />
         </div>
         <span style={{ fontFamily: F.ui, fontWeight: 600, fontSize: 36, color: C.mute }}>Banka</span>
@@ -178,7 +178,7 @@ const F_: React.FC<{ l: number; base: number }> = ({ l, base }) => {
         const line = k < steps.length - 1 ? ramp(l, st.at, steps[k + 1].at) : 0;
         return (
           <div key={k} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <div style={{ ...glass, borderRadius: 34, width: 760, padding: "30px 40px", display: "flex", alignItems: "center", gap: 36, opacity: mix(p, 0.15, 1), transform: `scale(${mix(p, 0.92, 1)})`, borderColor: p > 0.5 ? st.c + "88" : C.line }}>
+            <div style={{ ...glass(), borderRadius: 34, width: 760, padding: "30px 40px", display: "flex", alignItems: "center", gap: 36, opacity: mix(p, 0.15, 1), transform: `scale(${mix(p, 0.92, 1)})`, borderColor: p > 0.5 ? st.c + "88" : C.line }}>
               <div style={{ position: "relative", width: 120, height: 120, borderRadius: 30, background: `${st.c}1C`, display: "grid", placeItems: "center" }}>
                 {st.icon}
                 {st.x && (
@@ -190,7 +190,7 @@ const F_: React.FC<{ l: number; base: number }> = ({ l, base }) => {
               <span style={{ fontFamily: F.display, fontWeight: 800, fontSize: 58, color: C.ink, textDecoration: st.x && l > st.at + 12 ? `line-through ${C.red} 5px` : "none" }}>{st.t}</span>
             </div>
             {k < steps.length - 1 && (
-              <div style={{ width: 6, height: 90, background: "rgba(255,255,255,0.08)", borderRadius: 3, overflow: "hidden" }}>
+              <div style={{ width: 6, height: 90, background: C.track, borderRadius: 3, overflow: "hidden" }}>
                 <div style={{ width: "100%", height: `${line * 100}%`, background: C.gold }} />
               </div>
             )}
@@ -208,16 +208,16 @@ const G: React.FC<{ l: number; base: number }> = ({ l, base }) => {
   const shake = l > st && l < st + 9 ? (random(l + 5) - 0.5) * 22 : 0;
   return (
     <Stage style={{ transform: `translate(${shake}px, ${shake * 0.5}px)` }}>
-      <div style={{ position: "relative", width: 700, height: 860, borderRadius: 30, background: "#F4EFE4", boxShadow: "0 50px 140px rgba(0,0,0,0.6)", padding: 60, transform: `rotate(${mix(sp(l, 0), -8, -2)}deg)`, filter: `grayscale(${slam * 0.6})` }}>
+      <div style={{ position: "relative", width: 700, height: 860, borderRadius: 30, background: C.paper, boxShadow: C.shadowLg, padding: 60, transform: `rotate(${mix(sp(l, 0), -8, -2)}deg)`, filter: `grayscale(${slam * 0.6})` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <Shield size={80} color="#9A7430" stroke={1.8} />
+          <Shield size={80} color={C.paperAccent} stroke={1.8} />
           <div>
-            <div style={{ fontFamily: F.ui, fontWeight: 700, fontSize: 26, letterSpacing: 5, color: "#9A7430" }}>POLİÇE</div>
-            <div style={{ fontFamily: F.display, fontWeight: 900, fontSize: 48, color: "#1B1A17" }}>Hayat Sigortası</div>
+            <div style={{ fontFamily: F.ui, fontWeight: 700, fontSize: 26, letterSpacing: 5, color: C.paperAccent }}>POLİÇE</div>
+            <div style={{ fontFamily: F.display, fontWeight: 900, fontSize: 48, color: C.paperInk }}>Hayat Sigortası</div>
           </div>
         </div>
         {[0.9, 0.75, 0.85, 0.6, 0.8, 0.5, 0.7].map((w, k) => (
-          <div key={k} style={{ marginTop: k === 0 ? 60 : 28, height: 22, width: `${w * 100}%`, borderRadius: 8, background: "rgba(27,26,23,0.12)" }} />
+          <div key={k} style={{ marginTop: k === 0 ? 60 : 28, height: 22, width: `${w * 100}%`, borderRadius: 8, background: C.paperLine }} />
         ))}
         <div style={{ position: "absolute", left: "50%", top: "52%", transform: `translate(-50%,-50%) rotate(-16deg) scale(${mix(slam, 2.6, 1)})`, opacity: slam, border: `12px solid ${C.red}`, borderRadius: 24, padding: "10px 50px", color: C.red, fontFamily: F.display, fontWeight: 900, fontSize: 170, letterSpacing: 8, mixBlendMode: "multiply" }}>İPTAL</div>
       </div>
@@ -239,15 +239,15 @@ const Hs: React.FC<{ l: number; base: number }> = ({ l, base }) => {
           const ang = random(k) * Math.PI * 2;
           const d = 520 * (1 - q);
           return (
-            <div key={k} style={{ position: "absolute", left: 360 - 30 + Math.cos(ang) * d, top: 360 - 30 + Math.sin(ang) * d, width: 60, height: 60, borderRadius: "50%", background: `linear-gradient(180deg, ${C.gold}, ${C.goldDeep})`, display: "grid", placeItems: "center", fontFamily: F.display, fontWeight: 900, fontSize: 30, color: "#5A3F12", opacity: q > 0 && q < 1 ? 1 : 0, transform: `scale(${1 - q * 0.6})` }}>₺</div>
+            <div key={k} style={{ position: "absolute", left: 360 - 30 + Math.cos(ang) * d, top: 360 - 30 + Math.sin(ang) * d, width: 60, height: 60, borderRadius: "50%", background: `linear-gradient(180deg, ${C.coinA}, ${C.coinB})`, display: "grid", placeItems: "center", fontFamily: F.display, fontWeight: 900, fontSize: 30, color: C.coinText, opacity: q > 0 && q < 1 ? 1 : 0, transform: `scale(${1 - q * 0.6})` }}>₺</div>
           );
         })}
         <svg width="720" height="720" style={{ position: "absolute", inset: 0, transform: "rotate(-90deg)" }}>
-          <circle cx="360" cy="360" r={R} stroke="rgba(255,255,255,0.08)" strokeWidth="34" fill="none" />
+          <circle cx="360" cy="360" r={R} stroke={C.track} strokeWidth="34" fill="none" />
           <circle cx="360" cy="360" r={R} stroke={C.green} strokeWidth="34" fill="none" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - p)} style={{ filter: `drop-shadow(0 0 22px ${C.green})` }} />
         </svg>
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ ...label, color: C.green, fontSize: 34, letterSpacing: 10 }}>İADE</div>
+          <div style={{ ...label(), color: C.green, fontSize: 34, letterSpacing: 10 }}>İADE</div>
           <div style={{ fontFamily: F.display, fontWeight: 900, fontSize: 190, color: C.ink, letterSpacing: -6, transform: `scale(${1 + done * 0.06})` }}>%{Math.round(p * 100)}</div>
         </div>
       </div>
@@ -268,7 +268,7 @@ const I_: React.FC<{ l: number; base: number }> = ({ l, base }) => {
   const sent = sp(l, clickAt + 3, 12, 200);
   return (
     <Stage>
-      <div style={{ ...glass, width: 900, padding: 48, position: "relative" }}>
+      <div style={{ ...glass(), width: 900, padding: 48, position: "relative" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontFamily: F.display, fontWeight: 800, fontSize: 48, color: C.ink }}>Yorumlar</span>
           <span style={{ fontFamily: F.ui, fontWeight: 600, fontSize: 30, color: C.mute }}>Temsili görünüm</span>
@@ -276,7 +276,7 @@ const I_: React.FC<{ l: number; base: number }> = ({ l, base }) => {
         {/* gönderilen yorum */}
         <div style={{ height: mix(sent, 0, 150), overflow: "hidden", opacity: sent }}>
           <div style={{ marginTop: 34, display: "flex", gap: 22, alignItems: "center", transform: `translateY(${mix(sent, 40, 0)}px)` }}>
-            <div style={{ width: 84, height: 84, borderRadius: "50%", background: `linear-gradient(135deg, ${C.blue}, #4B5BD7)` }} />
+            <div style={{ width: 84, height: 84, borderRadius: "50%", background: `linear-gradient(135deg, ${C.blue}, ${C.avatar2})` }} />
             <div>
               <div style={{ fontFamily: F.ui, fontWeight: 600, fontSize: 28, color: C.mute }}>Sen · şimdi</div>
               <div style={{ fontFamily: F.display, fontWeight: 900, fontSize: 56, color: C.gold, letterSpacing: 2 }}>{WORD}</div>
@@ -284,15 +284,15 @@ const I_: React.FC<{ l: number; base: number }> = ({ l, base }) => {
           </div>
         </div>
         <div style={{ marginTop: 38, display: "flex", gap: 22, alignItems: "center" }}>
-          <div style={{ width: 84, height: 84, borderRadius: "50%", background: `linear-gradient(135deg, ${C.blue}, #4B5BD7)`, flexShrink: 0 }} />
-          <div style={{ flex: 1, height: 110, borderRadius: 30, background: "rgba(255,255,255,0.06)", border: `2px solid ${n > 0 && sent < 0.5 ? C.gold : C.line}`, display: "flex", alignItems: "center", padding: "0 32px" }}>
+          <div style={{ width: 84, height: 84, borderRadius: "50%", background: `linear-gradient(135deg, ${C.blue}, ${C.avatar2})`, flexShrink: 0 }} />
+          <div style={{ flex: 1, height: 110, borderRadius: 30, background: C.soft, border: `2px solid ${n > 0 && sent < 0.5 ? C.gold : C.line}`, display: "flex", alignItems: "center", padding: "0 32px" }}>
             <span style={{ fontFamily: F.display, fontWeight: 800, fontSize: 56, color: sent > 0.5 ? C.mute : C.ink, letterSpacing: 2 }}>
               {sent > 0.5 ? "Yorum ekle…" : WORD.slice(0, n)}
             </span>
             {sent < 0.5 && <span style={{ width: 5, height: 60, background: C.gold, marginLeft: 6, opacity: Math.floor(l / 8) % 2 ? 1 : 0.2 }} />}
           </div>
-          <div style={{ width: 110, height: 110, borderRadius: 30, background: n === WORD.length ? C.gold : "rgba(255,255,255,0.08)", display: "grid", placeItems: "center", transform: `scale(${press})`, flexShrink: 0 }}>
-            <Send size={54} color={n === WORD.length ? "#1B1407" : C.mute} />
+          <div style={{ width: 110, height: 110, borderRadius: 30, background: n === WORD.length ? C.gold : C.track, display: "grid", placeItems: "center", transform: `scale(${press})`, flexShrink: 0 }}>
+            <Send size={54} color={n === WORD.length ? C.onGold : C.mute} />
           </div>
         </div>
         <div style={{ position: "absolute", left: cx, top: cy, opacity: ramp(l, t1 - 6, t1), transform: `scale(${press})` }}>
@@ -308,10 +308,10 @@ const J: React.FC<{ l: number; base: number }> = ({ l, base }) => {
   const checks = [s(39) - base, s(41) - base, s(42) - base];
   return (
     <Stage style={{ perspective: 1600 }}>
-      <div style={{ ...glass, width: 860, padding: 56, transform: `rotateY(${mix(sp(l, 0, 18, 110), -30, 0)}deg)` }}>
+      <div style={{ ...glass(), width: 860, padding: 56, transform: `rotateY(${mix(sp(l, 0, 18, 110), -30, 0)}deg)` }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: "12px 24px", borderRadius: 99, background: `${C.gold}22`, border: `1px solid ${C.gold}66` }}>
           <Doc size={36} color={C.gold} />
-          <span style={{ ...label, fontSize: 26 }}>Rehber</span>
+          <span style={{ ...label(), fontSize: 26 }}>Rehber</span>
         </div>
         <div style={{ marginTop: 30, fontFamily: F.display, fontWeight: 900, fontSize: 70, lineHeight: 1.05, color: C.ink, letterSpacing: -1.5 }}>
           Kredi hayat sigortası parasını geri alma
@@ -324,7 +324,7 @@ const J: React.FC<{ l: number; base: number }> = ({ l, base }) => {
                 <Check size={44} color={C.green} draw={p} />
               </div>
               <span style={{ fontFamily: F.display, fontWeight: 800, fontSize: 42, color: C.ink }}>Adım {k + 1}</span>
-              <div style={{ flex: 1, height: 18, borderRadius: 9, background: "rgba(255,255,255,0.1)" }} />
+              <div style={{ flex: 1, height: 18, borderRadius: 9, background: C.track }} />
             </div>
           );
         })}
@@ -343,16 +343,16 @@ const K: React.FC<{ l: number; d: number }> = ({ l, d }) => {
       <div style={{ position: "absolute", left: mix(plane, 80, 1100), top: mix(plane, 820, 60), transform: `rotate(-20deg) scale(${1 - plane * 0.4})`, opacity: 1 - plane }}>
         <Send size={120} color={C.gold} />
       </div>
-      <div style={{ ...glass, borderRadius: 40, width: 880, padding: "34px 40px", display: "flex", gap: 28, alignItems: "center", transform: `translateY(${mix(drop, -500, 0)}px)`, opacity: drop * (1 - end * 0.6) }}>
+      <div style={{ ...glass(), borderRadius: 40, width: 880, padding: "34px 40px", display: "flex", gap: 28, alignItems: "center", transform: `translateY(${mix(drop, -500, 0)}px)`, opacity: drop * (1 - end * 0.6) }}>
         <div style={{ width: 112, height: 112, borderRadius: 30, background: `linear-gradient(145deg, ${C.gold}, ${C.goldDeep})`, display: "grid", placeItems: "center", flexShrink: 0 }}>
-          <Scales size={66} color="#1B1407" />
+          <Scales size={66} color={C.onGold} />
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <span style={{ fontFamily: F.display, fontWeight: 800, fontSize: 42, color: C.ink }}>Hukuk Notu</span>
             <span style={{ fontFamily: F.ui, fontWeight: 600, fontSize: 28, color: C.mute }}>şimdi</span>
           </div>
-          <div style={{ marginTop: 10, display: "inline-flex", alignItems: "center", gap: 12, padding: "10px 20px", borderRadius: 16, background: "rgba(255,255,255,0.07)" }}>
+          <div style={{ marginTop: 10, display: "inline-flex", alignItems: "center", gap: 12, padding: "10px 20px", borderRadius: 16, background: C.soft }}>
             <Doc size={34} color={C.gold} />
             <span style={{ fontFamily: F.ui, fontWeight: 600, fontSize: 32, color: C.ink }}>Rehber</span>
             <Check size={34} color={C.green} draw={ramp(l, 16, 26)} />
@@ -368,7 +368,7 @@ const K: React.FC<{ l: number; d: number }> = ({ l, d }) => {
 };
 
 // ── Kompozisyon ────────────────────────────────────────────────────
-const scenes = [
+const getScenes = () => [
   { from: 0, to: s(3), accent: C.gold },
   { from: s(3), to: s(7), accent: C.red },
   { from: s(7), to: s(9), accent: C.gold },
@@ -391,7 +391,7 @@ const capColor = (i: number) => {
 };
 
 const cues: Cue[] = [
-  ...scenes.slice(1).map((sc) => ({ at: sc.from - 6, name: "whoosh", vol: 0.55 })),
+  ...getScenes().slice(1).map((sc) => ({ at: sc.from - 6, name: "whoosh", vol: 0.55 })),
   { at: s(2) + 6, name: "pop" },
   { at: s(3) + 2, name: "paper", vol: 0.7 },
   ...Array.from({ length: 6 }).map((_, k) => ({ at: s(5) - 4 + k * 5, name: "coin", vol: 0.35 })),
@@ -415,7 +415,9 @@ const cues: Cue[] = [
   { at: s(43) + 16, name: "chime", vol: 0.7 },
 ];
 
-export const VID_003: React.FC = () => {
+export const VID_003: React.FC<{ theme?: string }> = ({ theme = "dark" }) => {
+  applyTheme(theme);
+  const scenes = getScenes();
   const f = useCurrentFrame();
   const cur = scenes.find((sc) => f >= sc.from && f < sc.to) ?? scenes[scenes.length - 1];
   const hideCaps = (f >= s(9) && f < s(14)) || f >= T.total + 4;

@@ -11,7 +11,7 @@ const final = quality === "final";
 const browserExecutable = process.env.BROWSER_EXECUTABLE || undefined;
 const outDir = final ? "renders/final" : "previews";
 fs.mkdirSync(outDir, { recursive: true });
-const output = path.resolve(outDir, `${id.replace("-", "_")}_${final ? "final" : "draft"}.mp4`);
+const output = path.resolve(outDir, `${id.replaceAll("-", "_")}_${final ? "final" : "draft"}.mp4`);
 
 const t0 = Date.now();
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });

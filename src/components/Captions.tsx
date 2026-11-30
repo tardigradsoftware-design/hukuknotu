@@ -71,11 +71,11 @@ export const Captions: React.FC<{
               fontSize: 104,
               lineHeight: 1.08,
               letterSpacing: -2.5,
-              color: c ?? (speaking ? C.ink : "rgba(245,241,232,0.82)"),
+              color: c ?? (speaking ? C.ink : C.capIdle),
               opacity: f < st - 2 ? 0 : 1,
               transform: `translateY(${mix(p, 40, 0)}px) scale(${mix(p, 0.86, 1) * (speaking ? 1.04 : 1)})`,
               filter: `blur(${mix(p, 10, 0)}px)`,
-              textShadow: c ? `0 0 40px ${c}66, 0 6px 30px rgba(0,0,0,0.6)` : "0 6px 30px rgba(0,0,0,0.6)",
+              textShadow: c && C.glow !== "00" ? `0 0 40px ${c}${C.glow}, ${C.capShadow}` : C.capShadow,
               display: "inline-block",
             }}
           >
