@@ -11,6 +11,8 @@ import { VID_003_F } from "./shorts/VID_003_F";
 import { DURATION } from "./shorts/beats_003";
 import { FPS, H, W } from "./theme";
 import { KalemDemo } from "./shorts/KALEM_DEMO";
+import { Mix, mixDuration } from "./mix/Mix";
+import { MIX } from "./plans";
 import { KalemSheet, KalemSheet2, KalemSheet3, MascotSheet } from "./mascot/Sheet";
 
 loadFonts();
@@ -30,6 +32,10 @@ export const Root: React.FC = () => (
     <Composition id="KALEM-SHEET" component={KalemSheet} durationInFrames={1} fps={FPS} width={1300} height={950} />
     <Composition id="KALEM-SHEET2" component={KalemSheet2} durationInFrames={1} fps={FPS} width={1320} height={1060} />
     <Composition id="KALEM-SHEET3" component={KalemSheet3} durationInFrames={1} fps={FPS} width={1300} height={640} />
+    {/* Karışık stil motoru (V1/V2/V5/V6), 1.35x — id: MIX-VID-003 */}
+    {Object.entries(MIX).map(([id, d]) => (
+      <Composition key={id} id={`MIX-${id.replaceAll("_", "-")}`} component={Mix} durationInFrames={mixDuration(d.timing)} fps={FPS} width={W} height={H} defaultProps={d} />
+    ))}
     <Composition id="KALEM-DEMO" component={KalemDemo} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
   </>
 );

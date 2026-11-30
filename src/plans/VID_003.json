@@ -1,0 +1,13 @@
+{
+  "id": "VID_003",
+  "beats": [
+    { "at": "Bankadan", "st": "A", "sc": "hook", "label": "KREDİ", "t": ["Bankadan", "kredi", "çekerken"], "hi": 1 },
+    { "at": "kesilen", "st": "F", "sc": "phone", "label": "TEMSİLİ BANKA", "title": "Kredi özeti", "rows": [["Kredi tutarı", "₺250.000"], ["Masraf", "₺1.250"], ["Hayat sigortası", "binlerce ₺", "!"]] },
+    { "at": "hayat", "st": "E", "sc": "zoom", "label": "KONU", "t": ["hayat", "sigortası"], "hi": 1 },
+    { "at": "aslında", "st": "A", "sc": "not", "label": "GERÇEK", "t": ["aslında", "yasal olarak"], "big": "ZORUNLU", "neg": "DEĞİL." },
+    { "at": "Banka", "st": "B", "sc": "note", "label": "dikkat!", "t": ["Banka sana", "“mecburi”", "gibi gösterse de"], "hi": 1 },
+    { "at": "krediyi", "st": "B", "sc": "steps", "label": "Ne yapmalı?", "t": ["Krediyi al", "~Şubeye git", "Poliçeyi iptal et"] },
+    { "at": "paranı", "st": "A", "sc": "count", "label": "İADE · KURUŞU KURUŞUNA", "n": 100, "unit": "%" },
+    { "at": "Yorumlara", "st": "F", "sc": "cta", "word": "SİGORTA" }
+  ]
+}
