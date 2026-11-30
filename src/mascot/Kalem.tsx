@@ -20,29 +20,41 @@ const SH_L = { x: 152, y: 300 }, SH_R = { x: 248, y: 312 };
 /** Eldiven: yumuşak hatlı karikatür eldiveni (parmak çizgisiz) */
 const Glove: React.FC<Hand & { flip?: boolean }> = ({ x, y, r = 0, s = "acik", flip }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -1 : 1} 1)`}>
-    <path d="M-17 24 L-19 40 Q0 47 19 40 L17 24 Z" fill="#E6E8EC" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    {/* cuff */}
+    <rect x={-20} y={22} width={40} height={18} rx={9} fill="#DDDFE6" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
     {s === "acik" && (
       <>
-        <path d="M-20 26 C-30 6 -30 -22 -12 -32 C4 -40 24 -32 26 -10 C28 6 22 22 18 28 Z" fill="#fff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
-        <path d="M-20 8 C-34 4 -42 -8 -36 -16 C-30 -22 -22 -14 -16 -6" fill="#fff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" />
+        {/* palm */}
+        <rect x={-20} y={-10} width={40} height={36} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
+        {/* 3 finger bubbles */}
+        <ellipse cx={-12} cy={-20} rx={9} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} />
+        <ellipse cx={0} cy={-25} rx={9} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} />
+        <ellipse cx={12} cy={-20} rx={9} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} />
+        {/* thumb bubble */}
+        <ellipse cx={-27} cy={2} rx={8} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(-28 -27 2)" />
       </>
     )}
     {s === "yumruk" && (
       <>
-        <path d="M-22 24 C-30 4 -26 -20 -4 -24 C18 -28 30 -12 26 8 C24 20 18 26 14 28 Z" fill="#fff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
-        <path d="M-14 -4 Q2 4 18 -2" stroke="#C6CAD2" strokeWidth={4} fill="none" strokeLinecap="round" />
+        <rect x={-20} y={-14} width={40} height={38} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
+        <path d="M-16 -2 Q0 4 16 -2" stroke="#C8CBD3" strokeWidth={4} fill="none" strokeLinecap="round" />
+        <ellipse cx={-27} cy={4} rx={7} ry={11} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(-20 -27 4)" />
       </>
     )}
     {s === "basparmak" && (
       <>
-        <path d="M-22 26 C-30 6 -26 -12 -6 -14 C16 -16 28 -2 24 14 C22 22 18 26 14 28 Z" fill="#fff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
-        <path d="M-8 -12 C-10 -30 -6 -46 4 -46 C14 -46 14 -30 10 -12" fill="#fff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+        <rect x={-20} y={0} width={40} height={26} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
+        {/* thumb up */}
+        <ellipse cx={-14} cy={-18} rx={9} ry={16} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(12 -14 -18)" />
+        <path d="M-16 6 Q0 12 16 6" stroke="#C8CBD3" strokeWidth={4} fill="none" strokeLinecap="round" />
       </>
     )}
     {s === "isaret" && (
       <>
-        <path d="M-22 26 C-30 6 -26 -10 -6 -12 C16 -14 28 0 24 14 C22 22 18 26 14 28 Z" fill="#fff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
-        <path d="M-2 -10 C-4 -34 -2 -56 8 -56 C18 -56 16 -34 14 -10" fill="#fff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+        <rect x={-20} y={0} width={40} height={26} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
+        {/* index finger up */}
+        <ellipse cx={6} cy={-22} rx={9} ry={16} fill="#fff" stroke={OUT} strokeWidth={5} />
+        <path d="M-16 6 Q0 12 16 6" stroke="#C8CBD3" strokeWidth={4} fill="none" strokeLinecap="round" />
       </>
     )}
   </g>
