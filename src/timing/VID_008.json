@@ -1,0 +1,400 @@
+{
+ "id": "VID_008",
+ "kind": "kisa",
+ "text": "Bozulan telefonuna, bilgisayarına veya beyaz eşyana yetkili servis 'kullanıcı hatası' deyip senden yüksek tamir parası istiyorsa sakın ödeme. Kanuna göre ilk 6 ayda bozulan üründe hatayı senin yaptığını satıcı kanıtlamak zorunda. Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim.",
+ "duration": 22.72,
+ "method": "whisper-medium+silence-snap",
+ "match_ratio": 1.0,
+ "asr_text": "Bozulan telefonuna, bilgisayarına veya beyaz eşyana yetkili servis kullanıcı hatası deyip senden yüksek tamir parası istiyorsa sakın ödeme. Kanuna göre ilk 6 ayda bozulan üründe hatayı senin yaptığını satıcı kanıtlamak zorunda. Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim.",
+ "blocks": [
+  {
+   "i": 0,
+   "start": 0.274,
+   "end": 1.491,
+   "text": "Bozulan telefonuna,"
+  },
+  {
+   "i": 1,
+   "start": 1.62,
+   "end": 3.954,
+   "text": "bilgisayarına veya beyaz eşyana"
+  },
+  {
+   "i": 2,
+   "start": 4.117,
+   "end": 5.061,
+   "text": "yetkili servis"
+  },
+  {
+   "i": 3,
+   "start": 5.241,
+   "end": 8.887,
+   "text": "'kullanıcı hatası' deyip senden yüksek tamir parası istiyorsa"
+  },
+  {
+   "i": 4,
+   "start": 9.02,
+   "end": 9.747,
+   "text": "sakın ödeme."
+  },
+  {
+   "i": 5,
+   "start": 10.023,
+   "end": 11.045,
+   "text": "Kanuna göre"
+  },
+  {
+   "i": 6,
+   "start": 11.196,
+   "end": 12.9,
+   "text": "ilk 6 ayda bozulan üründe"
+  },
+  {
+   "i": 7,
+   "start": 13.1,
+   "end": 15.803,
+   "text": "hatayı senin yaptığını satıcı kanıtlamak zorunda."
+  },
+  {
+   "i": 8,
+   "start": 16.107,
+   "end": 16.948,
+   "text": "Yorumlara"
+  },
+  {
+   "i": 9,
+   "start": 17.069,
+   "end": 17.896,
+   "text": "SERVİS yaz,"
+  },
+  {
+   "i": 10,
+   "start": 18.172,
+   "end": 19.489,
+   "text": "ücretsiz sıfır cihaz"
+  },
+  {
+   "i": 11,
+   "start": 19.624,
+   "end": 21.486,
+   "text": "veya para iadesi alma rehberini"
+  },
+  {
+   "i": 12,
+   "start": 21.619,
+   "end": 22.401,
+   "text": "hemen göndereyim."
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "w": "Bozulan",
+   "start": 0.274,
+   "end": 0.72,
+   "block": 0
+  },
+  {
+   "i": 1,
+   "w": "telefonuna,",
+   "start": 0.72,
+   "end": 1.491,
+   "block": 0
+  },
+  {
+   "i": 2,
+   "w": "bilgisayarına",
+   "start": 1.62,
+   "end": 2.6,
+   "block": 1
+  },
+  {
+   "i": 3,
+   "w": "veya",
+   "start": 2.6,
+   "end": 2.96,
+   "block": 1
+  },
+  {
+   "i": 4,
+   "w": "beyaz",
+   "start": 2.96,
+   "end": 3.38,
+   "block": 1
+  },
+  {
+   "i": 5,
+   "w": "eşyana",
+   "start": 3.38,
+   "end": 3.954,
+   "block": 1
+  },
+  {
+   "i": 6,
+   "w": "yetkili",
+   "start": 4.117,
+   "end": 4.66,
+   "block": 2
+  },
+  {
+   "i": 7,
+   "w": "servis",
+   "start": 4.66,
+   "end": 5.061,
+   "block": 2
+  },
+  {
+   "i": 8,
+   "w": "'kullanıcı",
+   "start": 5.241,
+   "end": 5.82,
+   "block": 3
+  },
+  {
+   "i": 9,
+   "w": "hatası'",
+   "start": 5.82,
+   "end": 6.34,
+   "block": 3
+  },
+  {
+   "i": 10,
+   "w": "deyip",
+   "start": 6.34,
+   "end": 6.8,
+   "block": 3
+  },
+  {
+   "i": 11,
+   "w": "senden",
+   "start": 6.8,
+   "end": 7.26,
+   "block": 3
+  },
+  {
+   "i": 12,
+   "w": "yüksek",
+   "start": 7.26,
+   "end": 7.66,
+   "block": 3
+  },
+  {
+   "i": 13,
+   "w": "tamir",
+   "start": 7.66,
+   "end": 8.04,
+   "block": 3
+  },
+  {
+   "i": 14,
+   "w": "parası",
+   "start": 8.04,
+   "end": 8.36,
+   "block": 3
+  },
+  {
+   "i": 15,
+   "w": "istiyorsa",
+   "start": 8.36,
+   "end": 8.887,
+   "block": 3
+  },
+  {
+   "i": 16,
+   "w": "sakın",
+   "start": 9.02,
+   "end": 9.48,
+   "block": 4
+  },
+  {
+   "i": 17,
+   "w": "ödeme.",
+   "start": 9.48,
+   "end": 9.747,
+   "block": 4
+  },
+  {
+   "i": 18,
+   "w": "Kanuna",
+   "start": 10.023,
+   "end": 10.78,
+   "block": 5
+  },
+  {
+   "i": 19,
+   "w": "göre",
+   "start": 10.78,
+   "end": 11.045,
+   "block": 5
+  },
+  {
+   "i": 20,
+   "w": "ilk",
+   "start": 11.196,
+   "end": 11.54,
+   "block": 6
+  },
+  {
+   "i": 21,
+   "w": "6",
+   "start": 11.54,
+   "end": 11.84,
+   "block": 6
+  },
+  {
+   "i": 22,
+   "w": "ayda",
+   "start": 11.84,
+   "end": 12.2,
+   "block": 6
+  },
+  {
+   "i": 23,
+   "w": "bozulan",
+   "start": 12.2,
+   "end": 12.5,
+   "block": 6
+  },
+  {
+   "i": 24,
+   "w": "üründe",
+   "start": 12.5,
+   "end": 12.9,
+   "block": 6
+  },
+  {
+   "i": 25,
+   "w": "hatayı",
+   "start": 13.1,
+   "end": 13.64,
+   "block": 7
+  },
+  {
+   "i": 26,
+   "w": "senin",
+   "start": 13.64,
+   "end": 14.0,
+   "block": 7
+  },
+  {
+   "i": 27,
+   "w": "yaptığını",
+   "start": 14.0,
+   "end": 14.52,
+   "block": 7
+  },
+  {
+   "i": 28,
+   "w": "satıcı",
+   "start": 14.52,
+   "end": 14.94,
+   "block": 7
+  },
+  {
+   "i": 29,
+   "w": "kanıtlamak",
+   "start": 14.94,
+   "end": 15.48,
+   "block": 7
+  },
+  {
+   "i": 30,
+   "w": "zorunda.",
+   "start": 15.48,
+   "end": 15.803,
+   "block": 7
+  },
+  {
+   "i": 31,
+   "w": "Yorumlara",
+   "start": 16.107,
+   "end": 16.948,
+   "block": 8
+  },
+  {
+   "i": 32,
+   "w": "SERVİS",
+   "start": 17.069,
+   "end": 17.7,
+   "block": 9
+  },
+  {
+   "i": 33,
+   "w": "yaz,",
+   "start": 17.7,
+   "end": 17.896,
+   "block": 9
+  },
+  {
+   "i": 34,
+   "w": "ücretsiz",
+   "start": 18.172,
+   "end": 18.82,
+   "block": 10
+  },
+  {
+   "i": 35,
+   "w": "sıfır",
+   "start": 18.82,
+   "end": 19.2,
+   "block": 10
+  },
+  {
+   "i": 36,
+   "w": "cihaz",
+   "start": 19.2,
+   "end": 19.489,
+   "block": 10
+  },
+  {
+   "i": 37,
+   "w": "veya",
+   "start": 19.624,
+   "end": 19.96,
+   "block": 11
+  },
+  {
+   "i": 38,
+   "w": "para",
+   "start": 19.96,
+   "end": 20.32,
+   "block": 11
+  },
+  {
+   "i": 39,
+   "w": "iadesi",
+   "start": 20.32,
+   "end": 20.84,
+   "block": 11
+  },
+  {
+   "i": 40,
+   "w": "alma",
+   "start": 20.84,
+   "end": 20.96,
+   "block": 11
+  },
+  {
+   "i": 41,
+   "w": "rehberini",
+   "start": 20.96,
+   "end": 21.486,
+   "block": 11
+  },
+  {
+   "i": 42,
+   "w": "hemen",
+   "start": 21.619,
+   "end": 21.94,
+   "block": 12
+  },
+  {
+   "i": 43,
+   "w": "göndereyim.",
+   "start": 21.94,
+   "end": 22.401,
+   "block": 12
+  }
+ ],
+ "snapped": 12
+}
