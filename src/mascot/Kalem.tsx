@@ -5,7 +5,7 @@
 import React from "react";
 
 export type KExpr = "normal" | "saskin" | "goz-kirp" | "ciddi" | "mutlu";
-export type Outfit = "yok" | "papyon" | "cuppe";
+export type Outfit = "yok" | "papyon" | "cuppe" | "kep";
 type P = { outfit?: Outfit; expr?: KExpr; mouth?: number; blink?: number; wave?: number; tilt?: number; size?: number; outline?: boolean };
 
 const OUT = "#0A0A0C";
@@ -74,6 +74,18 @@ export const Kalem: React.FC<P> = ({ outfit = "yok", expr = "normal", mouth = 0,
         <rect x={150} y={58} width={16} height={180} rx={8} fill="rgba(255,255,255,0.16)" />
         <rect x={146} y={24} width={108} height={30} rx={14} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
         <rect x={126} y={246} width={148} height={26} rx={7} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+        {/* kep (avukat / mezuniyet şapkası) */}
+        {outfit === "kep" && (
+          <g transform="rotate(-6 200 40)">
+            <path d="M138 44 Q200 62 262 44 L262 86 Q200 104 138 86 Z" fill="#16171C" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+            <path d="M200 -22 L330 30 L200 82 L70 30 Z" fill="#1E2027" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+            <path d="M200 -22 L330 30 L200 40 L70 30 Z" fill="rgba(255,255,255,0.07)" />
+            <path d="M200 30 Q270 36 318 34 L322 112" stroke="url(#kGold)" strokeWidth={6} fill="none" strokeLinecap="round" />
+            <path d="M312 108 L332 108 L338 150 Q322 160 306 150 Z" fill="url(#kGold)" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+            {[312, 318, 324, 330].map((x) => <line key={x} x1={x} y1={128} x2={x + 1} y2={152} stroke="#9C6614" strokeWidth={2} />)}
+            <circle cx={200} cy={30} r={10} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
+          </g>
+        )}
         {/* klips */}
         <path d="M262 52 Q290 56 290 84 L290 222 Q290 244 276 246 Q264 244 266 226 L268 90" fill="none" stroke={OUT} strokeWidth={17} strokeLinecap="round" />
         <path d="M262 52 Q290 56 290 84 L290 222 Q290 244 276 246 Q264 244 266 226 L268 90" fill="none" stroke="url(#kGold)" strokeWidth={10} strokeLinecap="round" />
