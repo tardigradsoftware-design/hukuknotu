@@ -1,0 +1,396 @@
+{
+ "id": "VID_005",
+ "kind": "kisa",
+ "text": "İnternet aboneliğini kapatırken istenen o yüksek cayma bedelini hemen ödeme. Operatörler bunu mecburi gibi gösterir ama kanunen tek kuruş ödemeden çıkabileceğin net durumlar var. Çoğu kişi bu detayı bilmediği için hakkından vazgeçiyor. Yorumlara İPTAL yaz, cezasız çıkış için yapman gerekenleri adım adım rehber olarak hemen göndereyim.",
+ "duration": 21.88,
+ "method": "whisper-medium+silence-snap",
+ "match_ratio": 1.0,
+ "asr_text": "İnternet aboneliğini kapatırken istenen o yüksek cayma bedelini hemen ödeme. Operatörler bunu mecburi gibi gösterir ama kanunen tek kuruş ödemeden çıkabileceğin net durumlar var. Çoğu kişi bu detayı bilmediği için hakkından vazgeçiyor. Yorumlara İPTAL yaz, cezasız çıkış için yapman gerekenleri adım adım rehber olarak hemen göndereyim.",
+ "blocks": [
+  {
+   "i": 0,
+   "start": 0.274,
+   "end": 4.041,
+   "text": "İnternet aboneliğini kapatırken istenen o yüksek cayma bedelini"
+  },
+  {
+   "i": 1,
+   "start": 4.223,
+   "end": 5.276,
+   "text": "hemen ödeme."
+  },
+  {
+   "i": 2,
+   "start": 5.44,
+   "end": 7.848,
+   "text": "Operatörler bunu mecburi gibi gösterir ama"
+  },
+  {
+   "i": 3,
+   "start": 8.13,
+   "end": 8.983,
+   "text": "kanunen tek"
+  },
+  {
+   "i": 4,
+   "start": 9.108,
+   "end": 11.573,
+   "text": "kuruş ödemeden çıkabileceğin net durumlar var."
+  },
+  {
+   "i": 5,
+   "start": 11.844,
+   "end": 13.994,
+   "text": "Çoğu kişi bu detayı bilmediği için"
+  },
+  {
+   "i": 6,
+   "start": 14.116,
+   "end": 14.978,
+   "text": "hakkından vazgeçiyor."
+  },
+  {
+   "i": 7,
+   "start": 15.331,
+   "end": 16.087,
+   "text": "Yorumlara"
+  },
+  {
+   "i": 8,
+   "start": 16.257,
+   "end": 16.986,
+   "text": "İPTAL yaz,"
+  },
+  {
+   "i": 9,
+   "start": 17.225,
+   "end": 21.577,
+   "text": "cezasız çıkış için yapman gerekenleri adım adım rehber olarak hemen göndereyim."
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "w": "İnternet",
+   "start": 0.274,
+   "end": 0.88,
+   "block": 0
+  },
+  {
+   "i": 1,
+   "w": "aboneliğini",
+   "start": 0.88,
+   "end": 1.38,
+   "block": 0
+  },
+  {
+   "i": 2,
+   "w": "kapatırken",
+   "start": 1.38,
+   "end": 2.08,
+   "block": 0
+  },
+  {
+   "i": 3,
+   "w": "istenen",
+   "start": 2.08,
+   "end": 2.64,
+   "block": 0
+  },
+  {
+   "i": 4,
+   "w": "o",
+   "start": 2.64,
+   "end": 2.9,
+   "block": 0
+  },
+  {
+   "i": 5,
+   "w": "yüksek",
+   "start": 2.9,
+   "end": 3.28,
+   "block": 0
+  },
+  {
+   "i": 6,
+   "w": "cayma",
+   "start": 3.28,
+   "end": 3.62,
+   "block": 0
+  },
+  {
+   "i": 7,
+   "w": "bedelini",
+   "start": 3.62,
+   "end": 4.041,
+   "block": 0
+  },
+  {
+   "i": 8,
+   "w": "hemen",
+   "start": 4.223,
+   "end": 4.54,
+   "block": 1
+  },
+  {
+   "i": 9,
+   "w": "ödeme.",
+   "start": 4.54,
+   "end": 5.276,
+   "block": 1
+  },
+  {
+   "i": 10,
+   "w": "Operatörler",
+   "start": 5.44,
+   "end": 6.14,
+   "block": 2
+  },
+  {
+   "i": 11,
+   "w": "bunu",
+   "start": 6.14,
+   "end": 6.38,
+   "block": 2
+  },
+  {
+   "i": 12,
+   "w": "mecburi",
+   "start": 6.38,
+   "end": 6.96,
+   "block": 2
+  },
+  {
+   "i": 13,
+   "w": "gibi",
+   "start": 6.96,
+   "end": 7.18,
+   "block": 2
+  },
+  {
+   "i": 14,
+   "w": "gösterir",
+   "start": 7.18,
+   "end": 7.64,
+   "block": 2
+  },
+  {
+   "i": 15,
+   "w": "ama",
+   "start": 7.64,
+   "end": 7.848,
+   "block": 2
+  },
+  {
+   "i": 16,
+   "w": "kanunen",
+   "start": 8.13,
+   "end": 8.84,
+   "block": 3
+  },
+  {
+   "i": 17,
+   "w": "tek",
+   "start": 8.84,
+   "end": 8.983,
+   "block": 3
+  },
+  {
+   "i": 18,
+   "w": "kuruş",
+   "start": 9.108,
+   "end": 9.4,
+   "block": 4
+  },
+  {
+   "i": 19,
+   "w": "ödemeden",
+   "start": 9.4,
+   "end": 9.88,
+   "block": 4
+  },
+  {
+   "i": 20,
+   "w": "çıkabileceğin",
+   "start": 9.88,
+   "end": 10.78,
+   "block": 4
+  },
+  {
+   "i": 21,
+   "w": "net",
+   "start": 10.78,
+   "end": 10.96,
+   "block": 4
+  },
+  {
+   "i": 22,
+   "w": "durumlar",
+   "start": 10.96,
+   "end": 11.42,
+   "block": 4
+  },
+  {
+   "i": 23,
+   "w": "var.",
+   "start": 11.42,
+   "end": 11.573,
+   "block": 4
+  },
+  {
+   "i": 24,
+   "w": "Çoğu",
+   "start": 11.844,
+   "end": 12.4,
+   "block": 5
+  },
+  {
+   "i": 25,
+   "w": "kişi",
+   "start": 12.4,
+   "end": 12.54,
+   "block": 5
+  },
+  {
+   "i": 26,
+   "w": "bu",
+   "start": 12.54,
+   "end": 12.78,
+   "block": 5
+  },
+  {
+   "i": 27,
+   "w": "detayı",
+   "start": 12.78,
+   "end": 13.06,
+   "block": 5
+  },
+  {
+   "i": 28,
+   "w": "bilmediği",
+   "start": 13.06,
+   "end": 13.64,
+   "block": 5
+  },
+  {
+   "i": 29,
+   "w": "için",
+   "start": 13.64,
+   "end": 13.994,
+   "block": 5
+  },
+  {
+   "i": 30,
+   "w": "hakkından",
+   "start": 14.116,
+   "end": 14.46,
+   "block": 6
+  },
+  {
+   "i": 31,
+   "w": "vazgeçiyor.",
+   "start": 14.46,
+   "end": 14.978,
+   "block": 6
+  },
+  {
+   "i": 32,
+   "w": "Yorumlara",
+   "start": 15.331,
+   "end": 16.087,
+   "block": 7
+  },
+  {
+   "i": 33,
+   "w": "İPTAL",
+   "start": 16.257,
+   "end": 16.74,
+   "block": 8
+  },
+  {
+   "i": 34,
+   "w": "yaz,",
+   "start": 16.74,
+   "end": 16.986,
+   "block": 8
+  },
+  {
+   "i": 35,
+   "w": "cezasız",
+   "start": 17.225,
+   "end": 17.86,
+   "block": 9
+  },
+  {
+   "i": 36,
+   "w": "çıkış",
+   "start": 17.86,
+   "end": 18.12,
+   "block": 9
+  },
+  {
+   "i": 37,
+   "w": "için",
+   "start": 18.12,
+   "end": 18.36,
+   "block": 9
+  },
+  {
+   "i": 38,
+   "w": "yapman",
+   "start": 18.36,
+   "end": 18.78,
+   "block": 9
+  },
+  {
+   "i": 39,
+   "w": "gerekenleri",
+   "start": 18.78,
+   "end": 19.38,
+   "block": 9
+  },
+  {
+   "i": 40,
+   "w": "adım",
+   "start": 19.38,
+   "end": 19.82,
+   "block": 9
+  },
+  {
+   "i": 41,
+   "w": "adım",
+   "start": 19.82,
+   "end": 20.06,
+   "block": 9
+  },
+  {
+   "i": 42,
+   "w": "rehber",
+   "start": 20.06,
+   "end": 20.36,
+   "block": 9
+  },
+  {
+   "i": 43,
+   "w": "olarak",
+   "start": 20.36,
+   "end": 20.76,
+   "block": 9
+  },
+  {
+   "i": 44,
+   "w": "hemen",
+   "start": 20.76,
+   "end": 21.1,
+   "block": 9
+  },
+  {
+   "i": 45,
+   "w": "göndereyim.",
+   "start": 21.1,
+   "end": 21.577,
+   "block": 9
+  }
+ ],
+ "snapped": 9
+}
