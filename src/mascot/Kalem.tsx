@@ -6,46 +6,41 @@ import React from "react";
 
 export type KExpr = "normal" | "saskin" | "goz-kirp" | "ciddi" | "mutlu";
 export type Outfit = "yok" | "papyon" | "cuppe" | "kep";
-type P = { outfit?: Outfit; expr?: KExpr; mouth?: number; blink?: number; wave?: number; tilt?: number; size?: number; outline?: boolean };
+type P = { outfit?: Outfit; expr?: KExpr; mouth?: number; blink?: number; wave?: number; tilt?: number; size?: number; outline?: boolean; bust?: boolean };
 
 const OUT = "#0A0A0C";
 
 const Glove: React.FC<{ x: number; y: number; r?: number; open?: boolean }> = ({ x, y, r = 0, open = true }) => (
   <g transform={`translate(${x} ${y}) rotate(${r})`}>
-    <rect x={-22} y={20} width={44} height={20} rx={8} fill="#F2F2F2" stroke={OUT} strokeWidth={4} />
+    <rect x={-24} y={22} width={48} height={20} rx={9} fill="#ECEDEF" stroke={OUT} strokeWidth={5} />
     {open ? (
       <>
-        {[-24, -9, 6, 20].map((fx, i) => <rect key={i} x={fx - 6} y={-44 + Math.abs(i - 1.5) * 6} width={15} height={46} rx={7.5} fill="#fff" stroke={OUT} strokeWidth={4} />)}
-        <rect x={-38} y={-8} width={16} height={34} rx={8} fill="#fff" stroke={OUT} strokeWidth={4} transform="rotate(-38 -30 10)" />
-        <rect x={-26} y={-14} width={52} height={40} rx={18} fill="#fff" stroke={OUT} strokeWidth={4} />
-        <path d="M-12 -2 L-12 10 M3 -2 L3 10" stroke="#C9CDD4" strokeWidth={3} strokeLinecap="round" />
+        <ellipse cx={-26} cy={4} rx={12} ry={18} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(-30 -26 4)" />
+        <rect x={-24} y={-34} width={48} height={64} rx={24} fill="#fff" stroke={OUT} strokeWidth={5} />
       </>
     ) : (
-      <>
-        <circle cx={0} cy={0} r={26} fill="#fff" stroke={OUT} strokeWidth={4} />
-        <path d="M-14 -8 Q0 -2 14 -8 M-14 4 Q0 10 14 4" stroke="#C9CDD4" strokeWidth={3} fill="none" strokeLinecap="round" />
-      </>
+      <circle cx={0} cy={2} r={28} fill="#fff" stroke={OUT} strokeWidth={5} />
     )}
   </g>
 );
 
-export const Kalem: React.FC<P> = ({ outfit = "yok", expr = "normal", mouth = 0, blink = 0, wave = 0, tilt = 8, size = 400, outline = false }) => {
-  const cx = 200, ey = 150;
-  const er = expr === "saskin" ? 27 : 23, ery = (expr === "saskin" ? 31 : 27) * (1 - blink * 0.93);
+export const Kalem: React.FC<P> = ({ outfit = "yok", expr = "normal", mouth = 0, blink = 0, wave = 0, tilt = 8, size = 400, outline = false, bust = false }) => {
+  const cx = 200, ey = 148;
+  const er = expr === "saskin" ? 30 : 27, ery = (expr === "saskin" ? 34 : 31) * (1 - blink * 0.93);
   const open = Math.max(mouth, expr === "saskin" ? 0.55 : expr === "mutlu" ? 0.45 : 0);
-  const browL = expr === "ciddi" ? "M150 108 Q168 100 186 114" : expr === "saskin" ? "M148 96 Q166 84 184 94" : "M150 106 Q167 96 184 104";
-  const browR = expr === "ciddi" ? "M214 114 Q232 100 250 108" : expr === "saskin" ? "M216 94 Q234 84 252 96" : "M216 104 Q233 96 250 106";
+  const browL = expr === "ciddi" ? "M146 104 Q166 96 188 112" : expr === "saskin" ? "M144 90 Q164 76 186 88" : "M146 102 Q166 90 186 100";
+  const browR = expr === "ciddi" ? "M212 112 Q234 96 254 104" : expr === "saskin" ? "M214 88 Q236 76 256 90" : "M214 100 Q234 90 254 102";
   const eye = (x: number, wink: boolean) =>
-    wink ? <path d={`M${x - 22} ${ey + 4} Q${x} ${ey - 16} ${x + 22} ${ey + 4}`} stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" /> : (
+    wink ? <path d={`M${x - 24} ${ey + 4} Q${x} ${ey - 18} ${x + 24} ${ey + 4}`} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" /> : (
       <g>
-        <ellipse cx={x} cy={ey} rx={er} ry={Math.max(3, ery)} fill="#fff" stroke={OUT} strokeWidth={4} />
-        {ery > 8 && <><circle cx={x + 3} cy={ey + 4} r={expr === "saskin" ? 10 : 12.5} fill={OUT} /><circle cx={x + 8} cy={ey - 2} r={4.5} fill="#fff" /></>}
+        <ellipse cx={x} cy={ey} rx={er} ry={Math.max(3, ery)} fill="#fff" stroke={OUT} strokeWidth={5} />
+        {ery > 8 && <><circle cx={x + 3} cy={ey + 4} r={expr === "saskin" ? 11 : 15} fill={OUT} /><circle cx={x + 9} cy={ey - 2} r={5.5} fill="#fff" /></>}
       </g>
     );
   const armY = 300;
   const hx = 84 - wave * 20, hy = 410 - wave * 230;
   return (
-    <svg width={size} height={size * 1.6} viewBox="-20 -10 440 660" style={{ overflow: "visible" }}>
+    <svg width={size} height={bust ? size * 1.03 : size * 1.6} viewBox={bust ? "56 -28 288 296" : "-20 -10 440 660"} style={{ overflow: bust ? "hidden" : "visible" }}>
       <defs>
         <linearGradient id="kBlack" x1="0" x2="1"><stop offset="0" stopColor="#3B3D44" /><stop offset="0.22" stopColor="#1A1B20" /><stop offset="0.7" stopColor="#0E0F12" /><stop offset="1" stopColor="#2A2C33" /></linearGradient>
         <linearGradient id="kGold" x1="0" x2="1"><stop offset="0" stopColor="#B07A1E" /><stop offset="0.35" stopColor="#FFE08A" /><stop offset="0.6" stopColor="#E3A93A" /><stop offset="1" stopColor="#9C6614" /></linearGradient>
@@ -86,23 +81,20 @@ export const Kalem: React.FC<P> = ({ outfit = "yok", expr = "normal", mouth = 0,
             <circle cx={200} cy={30} r={10} fill="url(#kGold)" stroke={OUT} strokeWidth={4} />
           </g>
         )}
-        {/* klips */}
-        <path d="M262 52 Q290 56 290 84 L290 222 Q290 244 276 246 Q264 244 266 226 L268 90" fill="none" stroke={OUT} strokeWidth={17} strokeLinecap="round" />
-        <path d="M262 52 Q290 56 290 84 L290 222 Q290 244 276 246 Q264 244 266 226 L268 90" fill="none" stroke="url(#kGold)" strokeWidth={10} strokeLinecap="round" />
         {/* yüz */}
         <ellipse cx={cx} cy={160} rx={78} ry={82} fill="url(#kFace)" />
-        <path d={browL} stroke="#C7CAD2" strokeWidth={7} fill="none" strokeLinecap="round" />
-        <path d={browR} stroke="#C7CAD2" strokeWidth={7} fill="none" strokeLinecap="round" />
-        {eye(cx - 33, false)}
-        {eye(cx + 33, expr === "goz-kirp")}
+        <path d={browL} stroke="#E9EBEF" strokeWidth={10} fill="none" strokeLinecap="round" />
+        <path d={browR} stroke="#E9EBEF" strokeWidth={10} fill="none" strokeLinecap="round" />
+        {eye(cx - 34, false)}
+        {eye(cx + 34, expr === "goz-kirp")}
         {open > 0.05 ? (
           <g>
-            <path d={`M${cx - 26} 196 Q${cx} ${196 + 20 + open * 22} ${cx + 26} 196 Q${cx} ${200 + open * 4} ${cx - 26} 196 Z`} fill="#7A1E24" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
-            <path d={`M${cx - 18} 197 Q${cx} ${200 + open * 2} ${cx + 18} 197`} stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />
-            <ellipse cx={cx + 2} cy={204 + open * 12} rx={11} ry={4 + open * 4} fill="#E85D6A" />
+            <path d={`M${cx - 34} 192 Q${cx} ${200 + 18 + open * 34} ${cx + 34} 192 Q${cx} ${197 + open * 4} ${cx - 34} 192 Z`} fill="#7A1E24" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+            <path d={`M${cx - 24} 194 Q${cx} ${199 + open * 3} ${cx + 24} 194`} stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" />
+            <ellipse cx={cx + 2} cy={206 + open * 18} rx={15} ry={5 + open * 6} fill="#F0606E" />
           </g>
         ) : (
-          <path d={expr === "ciddi" ? `M${cx - 18} 202 L${cx + 18} 200` : `M${cx - 24} 194 Q${cx} 218 ${cx + 24} 194`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" />
+          <path d={expr === "ciddi" ? `M${cx - 22} 204 L${cx + 22} 201` : `M${cx - 30} 192 Q${cx} 222 ${cx + 30} 192`} stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" />
         )}
         {/* papyon */}
         {outfit === "papyon" && <g transform="translate(200 232)">

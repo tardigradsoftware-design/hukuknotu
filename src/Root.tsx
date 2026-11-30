@@ -10,7 +10,7 @@ import { VID_003_E } from "./shorts/VID_003_E";
 import { VID_003_F } from "./shorts/VID_003_F";
 import { DURATION } from "./shorts/beats_003";
 import { FPS, H, W } from "./theme";
-import { KalemSheet, KalemSheet2, MascotSheet } from "./mascot/Sheet";
+import { KalemSheet, KalemSheet2, KalemSheet3, MascotSheet } from "./mascot/Sheet";
 
 loadFonts();
 
@@ -28,5 +28,6 @@ export const Root: React.FC = () => (
     <Composition id="MASCOT-SHEET" component={MascotSheet} durationInFrames={1} fps={FPS} width={1300} height={1320} />
     <Composition id="KALEM-SHEET" component={KalemSheet} durationInFrames={1} fps={FPS} width={1300} height={950} />
     <Composition id="KALEM-SHEET2" component={KalemSheet2} durationInFrames={1} fps={FPS} width={1320} height={1060} />
+    <Composition id="KALEM-SHEET3" component={KalemSheet3} durationInFrames={1} fps={FPS} width={1300} height={640} />
   </>
 );

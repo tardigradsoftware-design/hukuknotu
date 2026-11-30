@@ -56,3 +56,17 @@ export const KalemSheet2: React.FC = () => (
     ))}
   </AbsoluteFill>
 );
+
+export const KalemSheet3: React.FC = () => (
+  <AbsoluteFill style={{ background: "#FAFAF7", backgroundImage: "radial-gradient(rgba(20,24,43,0.1) 2px, transparent 2.5px)", backgroundSize: "36px 36px", fontFamily: "InterDisplay, Inter, sans-serif" }}>
+    <div style={{ position: "absolute", left: 40, top: 30, display: "flex", gap: 40 }}>
+      <Kalem outfit="yok" size={320} expr="mutlu" wave={1} mouth={0.6} />
+      <Kalem outfit="kep" size={320} expr="mutlu" wave={1} mouth={0.6} />
+    </div>
+    <div style={{ position: "absolute", left: 760, top: 40, fontWeight: 900, fontSize: 30, color: "#14182B" }}>Küçük mod: yakın plan (konuşma)</div>
+    <div style={{ position: "absolute", left: 740, top: 140, display: "grid", gridTemplateColumns: "repeat(4, 130px)", rowGap: 24 }}>
+      {[0, 0.5, 1, 0.3].map((m, k) => <div key={k} style={{ width: 120, height: 120, borderRadius: 60, overflow: "hidden", background: "#E8EBF2", border: "4px solid #14182B" }}><Kalem bust outfit="kep" size={120} expr="normal" mouth={m} tilt={0} /></div>)}
+      {(["saskin", "ciddi", "goz-kirp", "mutlu"] as const).map((e) => <div key={e} style={{ width: 120, height: 120, borderRadius: 60, overflow: "hidden", background: "#E8EBF2", border: "4px solid #14182B" }}><Kalem bust outfit="kep" size={120} expr={e} tilt={0} /></div>)}
+    </div>
+  </AbsoluteFill>
+);
