@@ -1,0 +1,12 @@
+{
+  "id": "VID_008",
+  "accent": "#5B5BF7",
+  "mascot": "kep",
+  "beats": [
+    { "at": "Bozulan", "st": "F", "sc": "phone", "label": "TEMSİLİ SERVİS", "title": "Arıza kaydı", "rows": [["Cihaz", "Telefon"], ["Beyan", "“kullanıcı hatası”", "!"]] },
+    { "at": "yetkili", "st": "F", "sc": "phone", "label": "TALEP", "title": "Servis ücreti", "rows": [["Tamir bedeli", "yüksek ₺", "!"], ["Ödeme", "sakın onaylama"]] },
+    { "at": "Kanuna", "st": "F", "sc": "phone", "label": "KANUN", "title": "Tüketici hakkı", "rows": [["Süre", "ilk 6 ay"], ["İspat yükü", "satıcıda", "!"]] },
+    { "at": "satıcı", "st": "F", "sc": "phone", "label": "GERÇEK", "title": "Kim kanıtlar?", "rows": [["Hata sende mi?", "satıcı kanıtlar", "!"]] },
+    { "at": "Yorumlara", "st": "F", "sc": "cta", "word": "SERVİS" }
+  ]
+}
