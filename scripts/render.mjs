@@ -1,5 +1,5 @@
 // Kullanım: node scripts/render.mjs VID-003 draft|final
-// draft: 540x960, düşük bitrate (onay için) — final: 1080x1920, CRF 18, AAC 320k
+// draft: 360x640, en düşük kalite (test aşaması) — final: 1080x1920, CRF 18, AAC 320k
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
@@ -23,13 +23,13 @@ await renderMedia({
   codec: "h264",
   outputLocation: output,
   browserExecutable,
-  scale: final ? 1 : 0.5,
-  crf: final ? 18 : 30,
-  audioBitrate: final ? "320k" : "96k",
-  x264Preset: final ? "slow" : "veryfast",
+  scale: final ? 1 : 1 / 3,
+  crf: final ? 18 : 35,
+  audioBitrate: final ? "320k" : "64k",
+  x264Preset: final ? "slow" : "ultrafast",
   pixelFormat: "yuv420p",
   imageFormat: "jpeg",
-  jpegQuality: final ? 95 : 70,
+  jpegQuality: final ? 95 : 50,
   onProgress: ({ progress }) => {
     const p = Math.floor(progress * 10);
     if (p !== last) { last = p; console.log(`render %${p * 10}`); }

@@ -1,0 +1,73 @@
+name: Render
+
+# jobs/render.txt: her satır "<KOMPOZISYON_ID> <draft|final>" (ör. "VID-003 draft")
+# final yalnızca onaylı videolar için yazılır.
+on:
+  push:
+    paths: ["jobs/render.txt"]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Kompozisyon ID (ör. VID-003)"
+        required: true
+      quality:
+        description: "draft | final"
+        default: draft
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ hashFiles('package-lock.json') }}
+      - name: Render
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          if [ -n "${{ inputs.id }}" ]; then
+            echo "${{ inputs.id }} ${{ inputs.quality }}" > /tmp/jobs.txt
+          else
+            grep -v '^\s*#' jobs/render.txt > /tmp/jobs.txt || true
+          fi
+          while read -r id q; do
+            [ -z "$id" ] && continue
+            echo "::group::$id $q"
+            node scripts/render.mjs "$id" "$q" 2>&1 | grep -viE "cgroup|memory|docker" | tee "logs/render_${id}_${q}.log"
+            f=$( [ "$q" = final ] && echo "renders/final/${id/-/_}_final.mp4" || echo "previews/${id/-/_}_draft.mp4" )
+            ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$f" | tee -a "logs/render_${id}_${q}.log"
+            ffmpeg -hide_banner -i "$f" -vf blackdetect=d=0.1:pix_th=0.02 -af ebur128 -f null - 2>&1 \
+              | grep -E "black_start|I:  " | tee -a "logs/render_${id}_${q}.log" || true
+            echo "::endgroup::"
+          done < /tmp/jobs.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renders-${{ github.run_number }}
+          path: |
+            previews/*.mp4
+            renders/final/*.mp4
+            logs/render_*.log
+          retention-days: 14
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add previews logs renders 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "render: $(tr '\n' ' ' < /tmp/jobs.txt)(${GITHUB_SHA::7})"
+          git pull --rebase -q && git push
