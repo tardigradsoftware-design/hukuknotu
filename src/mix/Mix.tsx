@@ -11,7 +11,7 @@ import { INK, NEEDS_CAPTION, SCENES } from "./scenes";
 
 /** Sahne tipine göre maskot konumu/boyutu — Shorts güvenli alanı içinde (üst ~190, alt ~1620), tam görünür, kırpılmaz */
 const CORNER: Record<string, { x: number; y: number; s: number }> = {
-  A: { x: -360, y: 980, s: 0.74 }, B: { x: 350, y: 980, s: 0.7 }, E: { x: 0, y: 1360, s: 0.58 }, F: { x: -360, y: 960, s: 0.74 },
+  A: { x: -300, y: 940, s: 0.92 }, B: { x: 300, y: 940, s: 0.88 }, E: { x: 0, y: 1040, s: 0.72 }, F: { x: -300, y: 940, s: 0.92 },
 };
 const GEST: Record<string, MCue["g"][]> = {
   hook: ["wave", "point"], not: ["stop", "shrug"], count: ["celebrate", "thumbs"],
@@ -26,7 +26,7 @@ const autoMascot = (beats: Resolved[]): MCue[] => {
     out.push({ at: b.from + 2, g: gs[0], e: "normal", x: c.x, y: c.y, s: c.s });
     if (gs[1] && b.to - b.from > 50) out.push({ at: b.from + Math.round((b.to - b.from) / 2), g: gs[1], e: "normal", x: c.x, y: c.y, s: c.s });
   });
-  if (beats.length) { const last = beats[beats.length - 1]; out.push({ at: last.to - 14, g: "wave", e: "mutlu", x: 0, y: 1260, s: 0.8 }); }
+  if (beats.length) { const last = beats[beats.length - 1]; out.push({ at: last.to - 14, g: "wave", e: "mutlu", x: 0, y: 900, s: 1 }); }
   return out;
 };
 
