@@ -1,0 +1,381 @@
+{
+ "id": "VID_003",
+ "kind": "kisa",
+ "text": "Bankadan kredi çekerken kesilen o binlerce liralık hayat sigortası aslında yasal olarak zorunlu değil. Banka sana mecburi gibi gösterse de krediyi aldıktan sonra şubeye bile gitmeden poliçeyi iptal edip paranı kuruşu kuruşuna geri alabilirsin. Yorumlara SİGORTA yaz, kredi hayat sigortası parasını geri alma rehberini hemen göndereyim.",
+ "duration": 22.368,
+ "method": "silence+syllable",
+ "blocks": [
+  {
+   "i": 0,
+   "start": 0.336,
+   "end": 4.589,
+   "text": "Bankadan kredi çekerken kesilen o binlerce liralık hayat sigortası"
+  },
+  {
+   "i": 1,
+   "start": 4.793,
+   "end": 6.666,
+   "text": "aslında yasal olarak zorunlu değil."
+  },
+  {
+   "i": 2,
+   "start": 7.187,
+   "end": 9.426,
+   "text": "Banka sana mecburi gibi gösterse de"
+  },
+  {
+   "i": 3,
+   "start": 9.627,
+   "end": 12.443,
+   "text": "krediyi aldıktan sonra şubeye bile gitmeden poliçeyi"
+  },
+  {
+   "i": 4,
+   "start": 12.574,
+   "end": 13.742,
+   "text": "iptal edip paranı"
+  },
+  {
+   "i": 5,
+   "start": 13.91,
+   "end": 15.915,
+   "text": "kuruşu kuruşuna geri alabilirsin."
+  },
+  {
+   "i": 6,
+   "start": 16.584,
+   "end": 18.077,
+   "text": "Yorumlara SİGORTA yaz,"
+  },
+  {
+   "i": 7,
+   "start": 18.401,
+   "end": 21.961,
+   "text": "kredi hayat sigortası parasını geri alma rehberini hemen göndereyim."
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "w": "Bankadan",
+   "start": 0.336,
+   "end": 0.856,
+   "block": 0
+  },
+  {
+   "i": 1,
+   "w": "kredi",
+   "start": 0.856,
+   "end": 1.233,
+   "block": 0
+  },
+  {
+   "i": 2,
+   "w": "çekerken",
+   "start": 1.233,
+   "end": 1.753,
+   "block": 0
+  },
+  {
+   "i": 3,
+   "w": "kesilen",
+   "start": 1.753,
+   "end": 2.274,
+   "block": 0
+  },
+  {
+   "i": 4,
+   "w": "o",
+   "start": 2.274,
+   "end": 2.506,
+   "block": 0
+  },
+  {
+   "i": 5,
+   "w": "binlerce",
+   "start": 2.506,
+   "end": 3.027,
+   "block": 0
+  },
+  {
+   "i": 6,
+   "w": "liralık",
+   "start": 3.027,
+   "end": 3.547,
+   "block": 0
+  },
+  {
+   "i": 7,
+   "w": "hayat",
+   "start": 3.547,
+   "end": 3.924,
+   "block": 0
+  },
+  {
+   "i": 8,
+   "w": "sigortası",
+   "start": 3.924,
+   "end": 4.589,
+   "block": 0
+  },
+  {
+   "i": 9,
+   "w": "aslında",
+   "start": 4.793,
+   "end": 5.215,
+   "block": 1
+  },
+  {
+   "i": 10,
+   "w": "yasal",
+   "start": 5.215,
+   "end": 5.519,
+   "block": 1
+  },
+  {
+   "i": 11,
+   "w": "olarak",
+   "start": 5.519,
+   "end": 5.94,
+   "block": 1
+  },
+  {
+   "i": 12,
+   "w": "zorunlu",
+   "start": 5.94,
+   "end": 6.362,
+   "block": 1
+  },
+  {
+   "i": 13,
+   "w": "değil.",
+   "start": 6.362,
+   "end": 6.666,
+   "block": 1
+  },
+  {
+   "i": 14,
+   "w": "Banka",
+   "start": 7.187,
+   "end": 7.537,
+   "block": 2
+  },
+  {
+   "i": 15,
+   "w": "sana",
+   "start": 7.537,
+   "end": 7.888,
+   "block": 2
+  },
+  {
+   "i": 16,
+   "w": "mecburi",
+   "start": 7.888,
+   "end": 8.374,
+   "block": 2
+  },
+  {
+   "i": 17,
+   "w": "gibi",
+   "start": 8.374,
+   "end": 8.724,
+   "block": 2
+  },
+  {
+   "i": 18,
+   "w": "gösterse",
+   "start": 8.724,
+   "end": 9.21,
+   "block": 2
+  },
+  {
+   "i": 19,
+   "w": "de",
+   "start": 9.21,
+   "end": 9.426,
+   "block": 2
+  },
+  {
+   "i": 20,
+   "w": "krediyi",
+   "start": 9.627,
+   "end": 10.046,
+   "block": 3
+  },
+  {
+   "i": 21,
+   "w": "aldıktan",
+   "start": 10.046,
+   "end": 10.465,
+   "block": 3
+  },
+  {
+   "i": 22,
+   "w": "sonra",
+   "start": 10.465,
+   "end": 10.768,
+   "block": 3
+  },
+  {
+   "i": 23,
+   "w": "şubeye",
+   "start": 10.768,
+   "end": 11.186,
+   "block": 3
+  },
+  {
+   "i": 24,
+   "w": "bile",
+   "start": 11.186,
+   "end": 11.489,
+   "block": 3
+  },
+  {
+   "i": 25,
+   "w": "gitmeden",
+   "start": 11.489,
+   "end": 11.908,
+   "block": 3
+  },
+  {
+   "i": 26,
+   "w": "poliçeyi",
+   "start": 11.908,
+   "end": 12.443,
+   "block": 3
+  },
+  {
+   "i": 27,
+   "w": "iptal",
+   "start": 12.574,
+   "end": 12.919,
+   "block": 4
+  },
+  {
+   "i": 28,
+   "w": "edip",
+   "start": 12.919,
+   "end": 13.264,
+   "block": 4
+  },
+  {
+   "i": 29,
+   "w": "paranı",
+   "start": 13.264,
+   "end": 13.742,
+   "block": 4
+  },
+  {
+   "i": 30,
+   "w": "kuruşu",
+   "start": 13.91,
+   "end": 14.35,
+   "block": 5
+  },
+  {
+   "i": 31,
+   "w": "kuruşuna",
+   "start": 14.35,
+   "end": 14.912,
+   "block": 5
+  },
+  {
+   "i": 32,
+   "w": "geri",
+   "start": 14.912,
+   "end": 15.23,
+   "block": 5
+  },
+  {
+   "i": 33,
+   "w": "alabilirsin.",
+   "start": 15.23,
+   "end": 15.915,
+   "block": 5
+  },
+  {
+   "i": 34,
+   "w": "Yorumlara",
+   "start": 16.584,
+   "end": 17.285,
+   "block": 6
+  },
+  {
+   "i": 35,
+   "w": "SİGORTA",
+   "start": 17.285,
+   "end": 17.833,
+   "block": 6
+  },
+  {
+   "i": 36,
+   "w": "yaz,",
+   "start": 17.833,
+   "end": 18.077,
+   "block": 6
+  },
+  {
+   "i": 37,
+   "w": "kredi",
+   "start": 18.401,
+   "end": 18.696,
+   "block": 7
+  },
+  {
+   "i": 38,
+   "w": "hayat",
+   "start": 18.696,
+   "end": 18.99,
+   "block": 7
+  },
+  {
+   "i": 39,
+   "w": "sigortası",
+   "start": 18.99,
+   "end": 19.512,
+   "block": 7
+  },
+  {
+   "i": 40,
+   "w": "parasını",
+   "start": 19.512,
+   "end": 20.033,
+   "block": 7
+  },
+  {
+   "i": 41,
+   "w": "geri",
+   "start": 20.033,
+   "end": 20.328,
+   "block": 7
+  },
+  {
+   "i": 42,
+   "w": "alma",
+   "start": 20.328,
+   "end": 20.623,
+   "block": 7
+  },
+  {
+   "i": 43,
+   "w": "rehberini",
+   "start": 20.623,
+   "end": 21.145,
+   "block": 7
+  },
+  {
+   "i": 44,
+   "w": "hemen",
+   "start": 21.145,
+   "end": 21.44,
+   "block": 7
+  },
+  {
+   "i": 45,
+   "w": "göndereyim.",
+   "start": 21.44,
+   "end": 21.961,
+   "block": 7
+  }
+ ]
+}
