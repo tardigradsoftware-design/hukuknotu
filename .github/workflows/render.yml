@@ -48,10 +48,10 @@ jobs:
           while read -r id q; do
             [ -z "$id" ] && continue
             echo "::group::$id $q"
-            node scripts/render.mjs "$id" "$q" 2>&1 | grep -viE "cgroup|memory|docker" | tee "logs/render_${id}_${q}.log"
-            f=$( [ "$q" = final ] && echo "renders/final/${id/-/_}_final.mp4" || echo "previews/${id/-/_}_draft.mp4" )
-            npx remotion ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$f" | tee -a "logs/render_${id}_${q}.log"
-            npx remotion ffmpeg -hide_banner -i "$f" -vf blackdetect=d=0.1:pix_th=0.02 -af ebur128 -f null - 2>&1 \
+            node scripts/render.mjs "$id" "$q" < /dev/null 2>&1 | grep -viE "cgroup|memory|docker" | tee "logs/render_${id}_${q}.log"
+            f=$( [ "$q" = final ] && echo "renders/final/${id//-/_}_final.mp4" || echo "previews/${id//-/_}_draft.mp4" )
+            npx remotion ffprobe < /dev/null -v error -show_entries stream=codec_name,width,height,duration -of compact "$f" | tee -a "logs/render_${id}_${q}.log"
+            npx remotion ffmpeg < /dev/null -hide_banner -i "$f" -vf blackdetect=d=0.1:pix_th=0.02 -af ebur128 -f null - 2>&1 \
               | grep -E "black_start| I: " | tee -a "logs/render_${id}_${q}.log" || true
             echo "::endgroup::"
           done < /tmp/jobs.txt
