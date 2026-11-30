@@ -1,0 +1,72 @@
+{
+  "id": "VID_003_E2",
+  "base": "VID_003",
+  "accent": "#FF5A47",
+  "mascot": "yok",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "E",
+      "sc": "zoom",
+      "label": "DİKKAT",
+      "t": [
+        "kredi çekerken",
+        "binlerce lira kesinti"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "hayat",
+      "st": "E",
+      "sc": "zoom",
+      "label": "KONU",
+      "t": [
+        "hayat sigortası"
+      ],
+      "hi": 0
+    },
+    {
+      "at": "aslında",
+      "st": "E",
+      "sc": "zoom",
+      "label": "GERÇEK",
+      "t": [
+        "aslında",
+        "zorunlu değil"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "krediyi",
+      "st": "E",
+      "sc": "zoom",
+      "label": "ADIM",
+      "t": [
+        "krediyi al",
+        "iptal edebilirsin"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "paranı",
+      "st": "E",
+      "sc": "zoom",
+      "label": "KAZANÇ",
+      "t": [
+        "parani geri al"
+      ],
+      "hi": 0
+    },
+    {
+      "at": "Yorumlara",
+      "st": "E",
+      "sc": "zoom",
+      "label": "ÇAĞRI",
+      "t": [
+        "Yorumlara",
+        "SİGORTA yaz"
+      ],
+      "hi": 1
+    }
+  ]
+}

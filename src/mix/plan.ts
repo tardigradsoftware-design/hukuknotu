@@ -34,7 +34,7 @@ export type Beat = {
   word?: string;
 };
 
-export type Plan = { id: string; seed?: number; accent?: string; beats: Beat[] };
+export type Plan = { id: string; seed?: number; accent?: string; mascot?: "yok" | "papyon" | "kep"; beats: Beat[] };
 
 export type SWord = Word & { f0: number; f1: number };
 

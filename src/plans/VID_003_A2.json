@@ -1,0 +1,87 @@
+{
+  "id": "VID_003_A2",
+  "base": "VID_003",
+  "accent": "#2563EB",
+  "mascot": "yok",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "A",
+      "sc": "hook",
+      "label": "DİKKAT",
+      "t": [
+        "Bankadan kredi",
+        "çekerken"
+      ],
+      "hi": 0
+    },
+    {
+      "at": "hayat",
+      "st": "A",
+      "sc": "count",
+      "label": "KESİNTİ",
+      "n": 100,
+      "unit": "%"
+    },
+    {
+      "at": "aslında",
+      "st": "A",
+      "sc": "not",
+      "label": "GERÇEK",
+      "t": [
+        "aslında",
+        "yasal olarak"
+      ],
+      "big": "ZORUNLU",
+      "neg": "DEĞİL."
+    },
+    {
+      "at": "Banka",
+      "st": "A",
+      "sc": "hook",
+      "label": "ALGI",
+      "t": [
+        "Banka sana",
+        "“mecburi”",
+        "gösterse de"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "şubeye",
+      "st": "A",
+      "sc": "hook",
+      "label": "YÖNTEM",
+      "t": [
+        "şubeye",
+        "gitmeden",
+        "iptal et"
+      ],
+      "hi": 2
+    },
+    {
+      "at": "paranı",
+      "st": "A",
+      "sc": "hook",
+      "label": "SONUÇ",
+      "t": [
+        "paranı",
+        "kuruşu",
+        "geri al"
+      ],
+      "hi": 2
+    },
+    {
+      "at": "Yorumlara",
+      "st": "A",
+      "sc": "hook",
+      "label": "ÇAĞRI",
+      "t": [
+        "Yorumlara",
+        "SİGORTA",
+        "yaz."
+      ],
+      "hi": 1
+    }
+  ]
+}
