@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stil Seçimi — Hukuk Notu</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#1d1d1b; --muted:#6b6a66; --line:#e2dfd7; --pick:#1f6feb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:5; background:rgba(246,244,239,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  h1 { font-size:18px; margin:0 12px 0 0; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:#bbb; }
+  #picked { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  #pickedText { font-family:ui-monospace,monospace; background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 10px; min-width:160px; }
+  main { padding:20px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:8px 0 12px; }
+  .grid { display:grid; gap:16px; }
+  .vids { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+  .imgs { grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); margin-bottom:24px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; transition:border-color .15s; }
+  .card.on { border-color:var(--pick); box-shadow:0 0 0 3px rgba(31,111,235,.15); }
+  .media { position:relative; background:#111; }
+  video { display:block; width:100%; aspect-ratio:9/16; object-fit:contain; background:#111; }
+  img { display:block; width:100%; height:auto; cursor:zoom-in; background:#fff; }
+  .id { position:absolute; top:8px; left:8px; background:#000c; color:#fff; font:700 16px ui-monospace,monospace; padding:3px 9px; border-radius:6px; pointer-events:none; }
+  .body { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .t { font-weight:600; }
+  .d { color:var(--muted); font-size:13px; flex:1; }
+  .f { color:var(--muted); font:12px ui-monospace,monospace; }
+  .sel { width:100%; }
+  .card.on .sel { background:var(--pick); color:#fff; border-color:var(--pick); }
+  #zoom { position:fixed; inset:0; background:#000d; display:none; align-items:center; justify-content:center; z-index:10; cursor:zoom-out; }
+  #zoom img { max-width:95vw; max-height:95vh; width:auto; cursor:zoom-out; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stil Seçimi</h1>
+  <button id="playAll">▶ Hepsini oynat</button>
+  <button id="pauseAll">⏸ Durdur</button>
+  <button id="restart">⟲ Başa sar (senkron)</button>
+  <button id="mute">🔇 Ses kapalı</button>
+  <div id="picked">Seçimim: <span id="pickedText">—</span><button id="copy">Kopyala</button></div>
+</header>
+<main>
+  <h2>Videolar — VID_003 stilleri + maskot demo</h2>
+  <section class="grid vids" id="vids"></section>
+  <h2 style="margin-top:28px">Görseller — maskot önerileri</h2>
+  <section class="grid imgs" id="imgs"></section>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+const videos = [
+  ["V0","VID_003 temel","İlk taslak (açık tema öncesi).","VID_003_draft.mp4"],
+  ["V1","A — İsviçre kinetik tipografi","Büyük, sert tipografi; harekette yazı.","VID_003_A_draft.mp4"],
+  ["V2","B — Kareli defter canlı çizim","Kareli kâğıt üstüne elle çiziliyor gibi.","VID_003_B_draft.mp4"],
+  ["V3","C — Gazete kolajı stop-motion","Kesilmiş gazete parçaları, kesik hareket.","VID_003_C_draft.mp4"],
+  ["V4","D — Kil diorama","İzometrik 3D, kil/maket görünümü.","VID_003_D_draft.mp4"],
+  ["V5","E — Sonsuz zoom","Tek plan, sürekli içeri yakınlaşma.","VID_003_E_draft.mp4"],
+  ["V6","F — Ekrandan taşan 3D cihaz","Ekran içinden taşan 3D öğeler.","VID_003_F_draft.mp4"],
+  ["V7","Kalem maskot demo","Maskot rig: eldivenler, 12 jest, ses senkronlu ağız.","KALEM_DEMO_draft.mp4"],
+];
+const images = [
+  ["G1","Maskot önerileri","Uç (kalem), Not (defter), ikili.","maskot_onerileri.png"],
+  ["G2","Kalem v1","5 ifade, el sallama.","maskot_kalem.png"],
+  ["G3","Kalem v2","Papyonsuz / cüppeli / kepli varyantlar.","maskot_kalem_v2.png"],
+  ["G4","Kalem v3","Klipsiz, sade eldiven, büyük yüz, bust plan.","maskot_kalem_v3.png"],
+];
+const picked = new Set();
+const pickedText = document.getElementById("pickedText");
+function refresh(){ pickedText.textContent = picked.size ? [...picked].join(", ") : "—"; }
+const zoom = document.getElementById("zoom");
+zoom.onclick = () => zoom.style.display = "none";
+function card([id,t,d,file], kind){
+  const el = document.createElement("article");
+  el.className = "card";
+  const media = kind === "v"
+    ? `<video src="${file}" muted loop playsinline preload="metadata" controls></video>`
+    : `<img src="${file}" alt="${t}" loading="lazy">`;
+  el.innerHTML = `<div class="media">${media}<span class="id">${id}</span></div>
+    <div class="body"><div class="t">${t}</div><div class="d">${d}</div><div class="f">${file}</div>
+    <button class="sel">Seç</button></div>`;
+  const btn = el.querySelector(".sel");
+  btn.onclick = () => {
+    picked.has(id) ? picked.delete(id) : picked.add(id);
+    el.classList.toggle("on", picked.has(id));
+    btn.textContent = picked.has(id) ? "✓ Seçildi" : "Seç";
+    refresh();
+  };
+  const img = el.querySelector("img");
+  if (img) img.onclick = () => { zoom.querySelector("img").src = file; zoom.style.display = "flex"; };
+  return el;
+}
+videos.forEach(v => document.getElementById("vids").append(card(v,"v")));
+images.forEach(i => document.getElementById("imgs").append(card(i,"i")));
+const vids = () => [...document.querySelectorAll("video")];
+document.getElementById("playAll").onclick = () => vids().forEach(v => v.play());
+document.getElementById("pauseAll").onclick = () => vids().forEach(v => v.pause());
+document.getElementById("restart").onclick = () => vids().forEach(v => { v.currentTime = 0; v.play(); });
+let muted = true;
+document.getElementById("mute").onclick = e => {
+  muted = !muted; vids().forEach(v => v.muted = muted);
+  e.target.textContent = muted ? "🔇 Ses kapalı" : "🔊 Ses açık";
+};
+document.getElementById("copy").onclick = () => navigator.clipboard?.writeText(pickedText.textContent);
+</script>
+</body>
+</html>
