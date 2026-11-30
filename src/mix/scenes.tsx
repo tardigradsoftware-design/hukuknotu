@@ -236,12 +236,20 @@ const EZoom: React.FC<SceneProps> = ({ b, f, ac }) => {
 // ── F · 3D telefon ─────────────────────────────────────────────────
 const PW = 560, PH = 1150, SW = 520, SH = 1110;
 const BG_F = "#F6F7FB";
-const Row_: React.FC<{ l: string; r: string; hot?: boolean; o: number; ac: string }> = ({ l, r, hot, o, ac }) => (
-  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "26px 28px", borderRadius: 26, background: hot ? `${ac}14` : "#fff", border: `2px solid ${hot ? ac : "#EEF0F5"}`, marginTop: 16, opacity: o, transform: `translateY(${(1 - o) * 30}px)`, fontFamily: UI }}>
-    <span style={{ fontWeight: 600, fontSize: 30, color: hot ? ac : INK }}>{l}</span>
-    <span style={{ fontWeight: 700, fontSize: 30, color: hot ? ac : INK }}>{r}</span>
-  </div>
-);
+const Row_: React.FC<{ l: string; r: string; hot?: boolean; f: number; at: number; ac: string }> = ({ l, r, hot, f, at, ac }) => {
+  const p = sp(f, at, 13, 160);
+  const pop = sp(f, at + 4, 10, 220);
+  const pulse = hot && f > at + 20 ? 1 + Math.sin((f - at) / 10) * 0.06 : 1;
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "24px 26px", borderRadius: 26, background: hot ? `${ac}14` : "#fff", border: `2px solid ${hot ? ac : "#EEF0F5"}`, marginTop: 16, opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 34}px) scale(${pulse})` }}>
+      <div style={{ width: 54, height: 54, borderRadius: "50%", flex: "none", background: hot ? ac : "#EDF5EF", display: "grid", placeItems: "center", transform: `scale(${pop}) rotate(${(1 - pop) * -90}deg)`, fontSize: 28, color: hot ? "#fff" : "#1FA668", fontWeight: 900 }}>{hot ? "!" : "✓"}</div>
+      <div style={{ display: "flex", justifyContent: "space-between", flex: 1, fontFamily: UI }}>
+        <span style={{ fontWeight: 600, fontSize: 30, color: hot ? ac : INK }}>{l}</span>
+        <span style={{ fontWeight: 700, fontSize: 30, color: hot ? ac : INK }}>{r}</span>
+      </div>
+    </div>
+  );
+};
 const Phone: React.FC<{ f: number; seed: number; k: number; children: React.ReactNode; over?: React.ReactNode }> = ({ f, seed, k, children, over }) => {
   const ry = (random(`ry${seed}${k}`) > 0.5 ? 1 : -1) * (12 + random(`a${seed}${k}`) * 10);
   const enter = io(f, 0, 16, Easing.out(Easing.cubic));
@@ -288,8 +296,11 @@ const FPhone: React.FC<SceneProps> = ({ b, f, ac, seed }) => {
         {b.label && <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 24, color: "#8A93A6", letterSpacing: 1 }}>{b.label}</div>}
         <div style={{ fontWeight: 900, fontSize: fit(b.title ?? "", 60, 450), letterSpacing: -1.5, color: INK }}>{b.title}</div>
       </div>
+      <div style={{ margin: "26px 34px 0", height: 6, borderRadius: 3, background: "#EEF0F5" }}>
+        <div style={{ height: "100%", borderRadius: 3, background: ac, width: `${io(f, 6, dur(b) * 0.6) * 100}%` }} />
+      </div>
       <div style={{ padding: "0 26px" }}>
-        {rows.map((r, i) => <Row_ key={i} l={r[0]} r={r[1]} hot={r[2] === "!"} o={io(f, 6 + i * step, 14 + i * step)} ac={ac} />)}
+        {rows.map((r, i) => <Row_ key={i} l={r[0]} r={r[1]} hot={r[2] === "!"} f={f} at={6 + i * step} ac={ac} />)}
       </div>
     </Phone>
   );

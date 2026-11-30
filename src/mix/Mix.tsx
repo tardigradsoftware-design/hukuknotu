@@ -9,9 +9,9 @@ import { FPS } from "../theme";
 import { Plan, resolve, Resolved, rnd, scaleWords, SPEED, SWord } from "./plan";
 import { INK, NEEDS_CAPTION, SCENES } from "./scenes";
 
-/** Sahne tipine göre köşe maskotu için otomatik jest/konum (stile göre çakışmayan köşe) */
+/** Sahne tipine göre maskot konumu/boyutu — Shorts güvenli alanı içinde (üst ~190, alt ~1620), tam görünür, kırpılmaz */
 const CORNER: Record<string, { x: number; y: number; s: number }> = {
-  A: { x: -330, y: 1500, s: 0.5 }, B: { x: 330, y: 1480, s: 0.46 }, E: { x: 0, y: 1560, s: 0.4 }, F: { x: -330, y: 1500, s: 0.46 },
+  A: { x: -360, y: 980, s: 0.74 }, B: { x: 350, y: 980, s: 0.7 }, E: { x: 0, y: 1360, s: 0.58 }, F: { x: -360, y: 960, s: 0.74 },
 };
 const GEST: Record<string, MCue["g"][]> = {
   hook: ["wave", "point"], not: ["stop", "shrug"], count: ["celebrate", "thumbs"],
@@ -26,7 +26,7 @@ const autoMascot = (beats: Resolved[]): MCue[] => {
     out.push({ at: b.from + 2, g: gs[0], e: "normal", x: c.x, y: c.y, s: c.s });
     if (gs[1] && b.to - b.from > 50) out.push({ at: b.from + Math.round((b.to - b.from) / 2), g: gs[1], e: "normal", x: c.x, y: c.y, s: c.s });
   });
-  if (beats.length) { const last = beats[beats.length - 1]; out.push({ at: last.to - 14, g: "wave", e: "mutlu", x: 0, y: 1500, s: 0.6 }); }
+  if (beats.length) { const last = beats[beats.length - 1]; out.push({ at: last.to - 14, g: "wave", e: "mutlu", x: 0, y: 1260, s: 0.8 }); }
   return out;
 };
 
@@ -62,7 +62,7 @@ const Caption: React.FC<{ words: SWord[]; beats: Resolved[]; ac: string }> = ({ 
   if (i < 0) return null;
   const p0 = b.w0 + Math.floor((i - b.w0) / 4) * 4;
   const page = words.slice(p0, Math.min(p0 + 4, b.w1));
-  const top = b.st === "F" ? 1580 : 1500;
+  const top = b.st === "F" ? 1470 : 1440;
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top, display: "flex", justifyContent: "center" }}>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 18, background: b.st === "A" ? "rgba(14,17,22,0.85)" : "rgba(255,255,255,0.88)", border: "2px solid rgba(255,255,255,0.6)", borderRadius: 34, padding: "18px 32px", boxShadow: "0 20px 50px rgba(11,16,32,0.12)" }}>
