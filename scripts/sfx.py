@@ -114,9 +114,54 @@ def paper():
     return lp(hp(x, 1200), 6000) * np.sin(np.pi * p) ** 0.8
 
 
+def scribble(d=0.6):
+    # kalem/kurşun kalem çizimi: modüle edilmiş bant geçiren gürültü
+    n = int(SR * d); x = t(d)
+    mod = 0.5 + 0.5 * np.sin(2 * np.pi * (9 + 4 * np.sin(2 * np.pi * 1.3 * x)) * x)
+    y = lp(hp(rng.standard_normal(n), 1800), 7000) * mod
+    return y * np.sin(np.pi * x / d) ** 0.5
+
+
+def marker(d=0.45):
+    # keçeli kalem gıcırtısı
+    n = int(SR * d); x = t(d)
+    f = 900 + 180 * np.sin(2 * np.pi * 6 * x)
+    squeak = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.15
+    nz = lp(hp(rng.standard_normal(n), 600), 3500) * 0.8
+    return (nz + squeak) * np.sin(np.pi * x / d) ** 0.7
+
+
+def tape(d=0.35):
+    n = int(SR * d); p = np.linspace(0, 1, n)
+    crack = (rng.random(n) > 0.7) * rng.standard_normal(n)
+    return hp(crack, 2500) * (1 - p) ** 0.6
+
+
+def slap():
+    n = int(SR * 0.25); x = t(0.25)
+    body = lp(rng.standard_normal(n), 2500) * env(n, 0.0005, 0.05, 3)
+    low = np.sin(2 * np.pi * 140 * x) * env(n, 0.001, 0.06, 3)
+    return body + low * 0.8
+
+
+def key():
+    n = int(SR * 0.08); x = t(0.08)
+    clack = hp(rng.standard_normal(n), 1500) * env(n, 0.0003, 0.01, 3)
+    body = np.sin(2 * np.pi * 420 * x) * env(n, 0.0005, 0.02, 3)
+    return clack + body * 0.6
+
+
+def cut():
+    # keskin dijital kesme (İsviçre stili)
+    n = int(SR * 0.09); x = t(0.09)
+    return np.sin(2 * np.pi * 180 * x) * env(n, 0.0003, 0.03, 3) + hp(rng.standard_normal(n), 4000) * env(n, 0.0002, 0.008, 3) * 0.6
+
+
 if __name__ == "__main__":
     save("whoosh", whoosh()); save("whoosh_down", whoosh(0.4, False))
     save("click", click()); save("pop", pop()); save("thud", thud(), 0.9)
     save("chime", chime()); save("alert", alert()); save("tick", tick(), 0.5)
     save("coin", coin(), 0.6); save("riser", riser(), 0.7); save("paper", paper(), 0.6)
+    save("scribble", scribble(), 0.5); save("scribble_long", scribble(1.2), 0.5); save("marker", marker(), 0.5)
+    save("tape", tape(), 0.5); save("slap", slap(), 0.8); save("key", key(), 0.6); save("cut", cut(), 0.7)
     print("ok:", sorted(p.name for p in OUT.glob("*.wav")))

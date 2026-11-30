@@ -1,1 +1,2 @@
 Inter / Inter Display — SIL Open Font License 1.1 (https://openfontlicense.org). © The Inter Project Authors.
+Caveat, Playfair Display, IBM Plex Mono — SIL Open Font License 1.1 (Fontsource paketleri).
