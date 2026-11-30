@@ -68,6 +68,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add previews logs renders 2>/dev/null || true
+          for d in previews logs renders; do [ -d "$d" ] && git add "$d"; done
           git diff --cached --quiet || git commit -m "render: $(tr '\n' ' ' < /tmp/jobs.txt)(${GITHUB_SHA::7})"
-          git pull --rebase -q && git push
+          git pull --rebase --autostash -q && git push
