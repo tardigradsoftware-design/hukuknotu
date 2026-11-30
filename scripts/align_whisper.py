@@ -6,8 +6,9 @@ Metin/ses uyuşmazlık oranı raporlanır.
 
 Kullanım: python3 scripts/align_whisper.py VID_003 kisa [model]
 """
-import difflib, json, re, sys
+import difflib, json, re, subprocess, sys
 from pathlib import Path
+import numpy as np
 from faster_whisper import WhisperModel
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -24,7 +25,10 @@ def main(vid, kind, model_name="medium"):
     text = load_text(vid, kind)
     words = text.split()
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(audio), language="tr", word_timestamps=True,
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "16000",
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    samples = np.frombuffer(pcm, dtype=np.float32)
+    segs, _ = model.transcribe(samples, language="tr", word_timestamps=True,
                                initial_prompt=text, vad_filter=False, beam_size=5)
     hyp = [w for s in segs for w in s.words]
     a = [norm(w) for w in words]
