@@ -10,6 +10,7 @@ import { VID_003_E } from "./shorts/VID_003_E";
 import { VID_003_F } from "./shorts/VID_003_F";
 import { DURATION } from "./shorts/beats_003";
 import { FPS, H, W } from "./theme";
+import { MascotSheet } from "./mascot/Sheet";
 
 loadFonts();
 
@@ -24,5 +25,6 @@ export const Root: React.FC = () => (
     <Composition id="VID-003-D" component={VID_003_D} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
     <Composition id="VID-003-E" component={VID_003_E} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
     <Composition id="VID-003-F" component={VID_003_F} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="MASCOT-SHEET" component={MascotSheet} durationInFrames={1} fps={FPS} width={1300} height={1320} />
   </>
 );
