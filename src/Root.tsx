@@ -2,6 +2,8 @@ import React from "react";
 import { Composition } from "remotion";
 import { loadFonts } from "./lib/fonts";
 import { VID_003, VID_003_DURATION } from "./shorts/VID_003";
+import { VID_008 } from "./shorts/VID_008";
+import { DURATION as VID_008_DURATION } from "./shorts/beats_008";
 import { VID_003_A } from "./shorts/VID_003_A";
 import { VID_003_B } from "./shorts/VID_003_B";
 import { VID_003_C } from "./shorts/VID_003_C";
@@ -36,6 +38,7 @@ export const Root: React.FC = () => (
     {Object.entries(MIX).map(([id, d]) => (
       <Composition key={id} id={`MIX-${id.replaceAll("_", "-")}`} component={Mix} durationInFrames={mixDuration(d.timing)} fps={FPS} width={W} height={H} defaultProps={d} />
     ))}
+    <Composition id="VID-008" component={VID_008} durationInFrames={VID_008_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="KALEM-DEMO" component={KalemDemo} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
   </>
 );
