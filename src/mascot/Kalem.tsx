@@ -21,40 +21,30 @@ const SH_L = { x: 152, y: 300 }, SH_R = { x: 248, y: 312 };
 const Glove: React.FC<Hand & { flip?: boolean }> = ({ x, y, r = 0, s = "acik", flip }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -1 : 1} 1)`}>
     {/* cuff */}
-    <rect x={-20} y={22} width={40} height={18} rx={9} fill="#DDDFE6" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-18} y={20} width={36} height={16} rx={8} fill="#DDDFE6" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
     {s === "acik" && (
+      /* açık el: tek yuvarlak şişman blob, başparmak solda */
       <>
-        {/* palm */}
-        <rect x={-20} y={-10} width={40} height={36} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
-        {/* 3 finger bubbles */}
-        <ellipse cx={-12} cy={-20} rx={9} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} />
-        <ellipse cx={0} cy={-25} rx={9} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} />
-        <ellipse cx={12} cy={-20} rx={9} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} />
-        {/* thumb bubble */}
-        <ellipse cx={-27} cy={2} rx={8} ry={13} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(-28 -27 2)" />
+        <ellipse cx={2} cy={0} rx={22} ry={26} fill="#fff" stroke={OUT} strokeWidth={5} />
+        <ellipse cx={-24} cy={6} rx={9} ry={14} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(-30 -24 6)" />
       </>
     )}
     {s === "yumruk" && (
-      <>
-        <rect x={-20} y={-14} width={40} height={38} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
-        <path d="M-16 -2 Q0 4 16 -2" stroke="#C8CBD3" strokeWidth={4} fill="none" strokeLinecap="round" />
-        <ellipse cx={-27} cy={4} rx={7} ry={11} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(-20 -27 4)" />
-      </>
+      /* yumruk: küçük yuvarlak blob */
+      <ellipse cx={0} cy={4} rx={20} ry={22} fill="#fff" stroke={OUT} strokeWidth={5} />
     )}
     {s === "basparmak" && (
+      /* başparmak yukarı: küçük yumruk + başparmak balonu */
       <>
-        <rect x={-20} y={0} width={40} height={26} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
-        {/* thumb up */}
-        <ellipse cx={-14} cy={-18} rx={9} ry={16} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(12 -14 -18)" />
-        <path d="M-16 6 Q0 12 16 6" stroke="#C8CBD3" strokeWidth={4} fill="none" strokeLinecap="round" />
+        <ellipse cx={2} cy={10} rx={18} ry={16} fill="#fff" stroke={OUT} strokeWidth={5} />
+        <ellipse cx={-10} cy={-14} rx={9} ry={16} fill="#fff" stroke={OUT} strokeWidth={5} transform="rotate(15 -10 -14)" />
       </>
     )}
     {s === "isaret" && (
+      /* işaret parmağı: yumruk + uzun balonlu parmak */
       <>
-        <rect x={-20} y={0} width={40} height={26} rx={14} fill="#fff" stroke={OUT} strokeWidth={5} />
-        {/* index finger up */}
-        <ellipse cx={6} cy={-22} rx={9} ry={16} fill="#fff" stroke={OUT} strokeWidth={5} />
-        <path d="M-16 6 Q0 12 16 6" stroke="#C8CBD3" strokeWidth={4} fill="none" strokeLinecap="round" />
+        <ellipse cx={2} cy={10} rx={18} ry={16} fill="#fff" stroke={OUT} strokeWidth={5} />
+        <ellipse cx={8} cy={-18} rx={9} ry={18} fill="#fff" stroke={OUT} strokeWidth={5} />
       </>
     )}
   </g>
