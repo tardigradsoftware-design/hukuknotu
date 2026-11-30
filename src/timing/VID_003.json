@@ -3,32 +3,56 @@
  "kind": "kisa",
  "text": "Bankadan kredi çekerken kesilen o binlerce liralık hayat sigortası aslında yasal olarak zorunlu değil. Banka sana mecburi gibi gösterse de krediyi aldıktan sonra şubeye bile gitmeden poliçeyi iptal edip paranı kuruşu kuruşuna geri alabilirsin. Yorumlara SİGORTA yaz, kredi hayat sigortası parasını geri alma rehberini hemen göndereyim.",
  "duration": 22.32,
- "method": "whisper-medium",
+ "method": "whisper-medium+silence-snap",
  "match_ratio": 1.0,
  "asr_text": "Bankadan kredi çekerken kesilen o binlerce liralık hayat sigortası aslında yasal olarak zorunlu değil. Banka sana mecburi gibi gösterse de krediyi aldıktan sonra şubeye bile gitmeden poliçeyi iptal edip paranı kuruşu kuruşuna geri alabilirsin. Yorumlara SİGORTA yaz, kredi hayat sigortası parasını geri alma rehberini hemen göndereyim.",
  "blocks": [
   {
    "i": 0,
-   "start": 0.0,
-   "end": 6.88,
-   "text": "Bankadan kredi çekerken kesilen o binlerce liralık hayat sigortası aslında yasal olarak zorunlu değil."
+   "start": 0.336,
+   "end": 4.589,
+   "text": "Bankadan kredi çekerken kesilen o binlerce liralık hayat sigortası"
   },
   {
    "i": 1,
-   "start": 7.46,
-   "end": 16.4,
-   "text": "Banka sana mecburi gibi gösterse de krediyi aldıktan sonra şubeye bile gitmeden poliçeyi iptal edip paranı kuruşu kuruşuna geri alabilirsin."
+   "start": 4.793,
+   "end": 6.666,
+   "text": "aslında yasal olarak zorunlu değil."
   },
   {
    "i": 2,
-   "start": 16.7,
-   "end": 18.08,
-   "text": "Yorumlara SİGORTA yaz,"
+   "start": 7.187,
+   "end": 9.426,
+   "text": "Banka sana mecburi gibi gösterse de"
   },
   {
    "i": 3,
-   "start": 18.5,
-   "end": 22.04,
+   "start": 9.627,
+   "end": 12.443,
+   "text": "krediyi aldıktan sonra şubeye bile gitmeden"
+  },
+  {
+   "i": 4,
+   "start": 12.574,
+   "end": 13.742,
+   "text": "poliçeyi iptal edip"
+  },
+  {
+   "i": 5,
+   "start": 13.91,
+   "end": 16.291,
+   "text": "paranı kuruşu kuruşuna geri alabilirsin."
+  },
+  {
+   "i": 6,
+   "start": 16.584,
+   "end": 18.077,
+   "text": "Yorumlara SİGORTA yaz,"
+  },
+  {
+   "i": 7,
+   "start": 18.401,
+   "end": 21.961,
    "text": "kredi hayat sigortası parasını geri alma rehberini hemen göndereyim."
   }
  ],
@@ -36,7 +60,7 @@
   {
    "i": 0,
    "w": "Bankadan",
-   "start": 0.0,
+   "start": 0.336,
    "end": 0.96,
    "block": 0
   },
@@ -93,267 +117,268 @@
    "i": 8,
    "w": "sigortası",
    "start": 3.88,
-   "end": 4.7,
+   "end": 4.589,
    "block": 0
   },
   {
    "i": 9,
    "w": "aslında",
-   "start": 4.7,
+   "start": 4.793,
    "end": 5.26,
-   "block": 0
+   "block": 1
   },
   {
    "i": 10,
    "w": "yasal",
    "start": 5.26,
    "end": 5.7,
-   "block": 0
+   "block": 1
   },
   {
    "i": 11,
    "w": "olarak",
    "start": 5.7,
    "end": 5.98,
-   "block": 0
+   "block": 1
   },
   {
    "i": 12,
    "w": "zorunlu",
    "start": 5.98,
    "end": 6.44,
-   "block": 0
+   "block": 1
   },
   {
    "i": 13,
    "w": "değil.",
    "start": 6.44,
-   "end": 6.88,
-   "block": 0
+   "end": 6.666,
+   "block": 1
   },
   {
    "i": 14,
    "w": "Banka",
-   "start": 7.46,
+   "start": 7.187,
    "end": 7.62,
-   "block": 1
+   "block": 2
   },
   {
    "i": 15,
    "w": "sana",
    "start": 7.62,
    "end": 7.86,
-   "block": 1
+   "block": 2
   },
   {
    "i": 16,
    "w": "mecburi",
    "start": 7.86,
    "end": 8.44,
-   "block": 1
+   "block": 2
   },
   {
    "i": 17,
    "w": "gibi",
    "start": 8.44,
    "end": 8.7,
-   "block": 1
+   "block": 2
   },
   {
    "i": 18,
    "w": "gösterse",
    "start": 8.7,
    "end": 9.18,
-   "block": 1
+   "block": 2
   },
   {
    "i": 19,
    "w": "de",
    "start": 9.18,
-   "end": 9.62,
-   "block": 1
+   "end": 9.426,
+   "block": 2
   },
   {
    "i": 20,
    "w": "krediyi",
-   "start": 9.62,
+   "start": 9.627,
    "end": 10.08,
-   "block": 1
+   "block": 3
   },
   {
    "i": 21,
    "w": "aldıktan",
    "start": 10.08,
    "end": 10.74,
-   "block": 1
+   "block": 3
   },
   {
    "i": 22,
    "w": "sonra",
    "start": 10.74,
    "end": 11.14,
-   "block": 1
+   "block": 3
   },
   {
    "i": 23,
    "w": "şubeye",
    "start": 11.14,
    "end": 11.76,
-   "block": 1
+   "block": 3
   },
   {
    "i": 24,
    "w": "bile",
    "start": 11.76,
    "end": 11.96,
-   "block": 1
+   "block": 3
   },
   {
    "i": 25,
    "w": "gitmeden",
    "start": 11.96,
-   "end": 12.5,
-   "block": 1
+   "end": 12.443,
+   "block": 3
   },
   {
    "i": 26,
    "w": "poliçeyi",
-   "start": 12.5,
+   "start": 12.574,
    "end": 13.16,
-   "block": 1
+   "block": 4
   },
   {
    "i": 27,
    "w": "iptal",
    "start": 13.16,
    "end": 13.56,
-   "block": 1
+   "block": 4
   },
   {
    "i": 28,
    "w": "edip",
    "start": 13.56,
-   "end": 13.88,
-   "block": 1
+   "end": 13.742,
+   "block": 4
   },
   {
    "i": 29,
    "w": "paranı",
-   "start": 13.88,
+   "start": 13.91,
    "end": 14.48,
-   "block": 1
+   "block": 5
   },
   {
    "i": 30,
    "w": "kuruşu",
    "start": 14.48,
    "end": 14.8,
-   "block": 1
+   "block": 5
   },
   {
    "i": 31,
    "w": "kuruşuna",
    "start": 14.8,
    "end": 15.2,
-   "block": 1
+   "block": 5
   },
   {
    "i": 32,
    "w": "geri",
    "start": 15.2,
    "end": 15.44,
-   "block": 1
+   "block": 5
   },
   {
    "i": 33,
    "w": "alabilirsin.",
    "start": 15.44,
-   "end": 16.4,
-   "block": 1
+   "end": 16.291,
+   "block": 5
   },
   {
    "i": 34,
    "w": "Yorumlara",
-   "start": 16.7,
+   "start": 16.584,
    "end": 17.18,
-   "block": 2
+   "block": 6
   },
   {
    "i": 35,
    "w": "SİGORTA",
    "start": 17.18,
    "end": 17.82,
-   "block": 2
+   "block": 6
   },
   {
    "i": 36,
    "w": "yaz,",
    "start": 17.82,
-   "end": 18.08,
-   "block": 2
+   "end": 18.077,
+   "block": 6
   },
   {
    "i": 37,
    "w": "kredi",
-   "start": 18.5,
+   "start": 18.401,
    "end": 18.78,
-   "block": 3
+   "block": 7
   },
   {
    "i": 38,
    "w": "hayat",
    "start": 18.78,
    "end": 19.08,
-   "block": 3
+   "block": 7
   },
   {
    "i": 39,
    "w": "sigortası",
    "start": 19.08,
    "end": 19.6,
-   "block": 3
+   "block": 7
   },
   {
    "i": 40,
    "w": "parasını",
    "start": 19.6,
    "end": 20.06,
-   "block": 3
+   "block": 7
   },
   {
    "i": 41,
    "w": "geri",
    "start": 20.06,
    "end": 20.36,
-   "block": 3
+   "block": 7
   },
   {
    "i": 42,
    "w": "alma",
    "start": 20.36,
    "end": 20.54,
-   "block": 3
+   "block": 7
   },
   {
    "i": 43,
    "w": "rehberini",
    "start": 20.54,
    "end": 21.2,
-   "block": 3
+   "block": 7
   },
   {
    "i": 44,
    "w": "hemen",
    "start": 21.2,
    "end": 21.54,
-   "block": 3
+   "block": 7
   },
   {
    "i": 45,
    "w": "göndereyim.",
    "start": 21.54,
-   "end": 22.04,
-   "block": 3
+   "end": 21.961,
+   "block": 7
   }
- ]
+ ],
+ "snapped": 7
 }

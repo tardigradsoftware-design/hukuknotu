@@ -33,7 +33,7 @@ export const Captions: React.FC<{
   words: Word[];
   color: (i: number) => string | undefined;
   y?: number;
-}> = ({ words, color, y = 1330 }) => {
+}> = ({ words, color, y = 1390 }) => {
   const f = useCurrentFrame();
   const pages = paginate(words);
   const page = pages.find((p) => f >= p.from && f < p.to);

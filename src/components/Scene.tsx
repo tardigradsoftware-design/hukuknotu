@@ -38,7 +38,7 @@ const Inner: React.FC<{ d: number; exit: number; children: (l: number, d: number
 
 /** Sahne içindeki ortak sahne alanı (üst bölge; altyazı altta) */
 export const Stage: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, top: 210, height: 930, display: "flex", alignItems: "center", justifyContent: "center", ...style }}>
+  <div style={{ position: "absolute", left: 0, right: 0, top: 250, height: 960, display: "flex", alignItems: "center", justifyContent: "center", ...style }}>
     {children}
   </div>
 );

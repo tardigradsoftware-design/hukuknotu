@@ -13,6 +13,7 @@ from faster_whisper import WhisperModel
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from align import ROOT, load_text, probe_duration, syl  # noqa: E402
+from refine import refine  # noqa: E402
 
 
 def norm(w: str) -> str:
@@ -81,6 +82,7 @@ def main(vid, kind, model_name="medium"):
                         "text": " ".join(w["w"] for w in bl)} for bi, bl in enumerate(blocks)],
             "words": out}
     assert " ".join(w["w"] for w in out) == text
+    data = refine(data, audio)
     dst = ROOT / f"src/timing/{vid}.json"
     dst.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f"{vid}: eşleşme %{data['match_ratio']*100:.0f}")
