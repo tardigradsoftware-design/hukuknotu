@@ -11,6 +11,7 @@ import p_VID_003_F1 from "./VID_003_F1.json";
 import p_VID_003_F2 from "./VID_003_F2.json";
 import p_VID_008 from "./VID_008.json";
 import p_VID_008_HARD from "./VID_008_HARD.json";
+import p_VID_008_PEN from "./VID_008_PEN.json";
 import p_VID_008_SOFT from "./VID_008_SOFT.json";
 import t_VID_003 from "../timing/VID_003.json";
 import t_VID_008 from "../timing/VID_008.json";
@@ -27,5 +28,6 @@ export const MIX: Record<string, MixData> = {
   VID_003_F2: { plan: p_VID_003_F2 as MixData["plan"], timing: t_VID_003 as MixData["timing"], audio: "audio/kisa/VID_003_kisa.mp3" },
   VID_008: { plan: p_VID_008 as MixData["plan"], timing: t_VID_008 as MixData["timing"], audio: "audio/kisa/VID_008_kisa.mp3" },
   VID_008_HARD: { plan: p_VID_008_HARD as MixData["plan"], timing: t_VID_008 as MixData["timing"], audio: "audio/kisa/VID_008_kisa.mp3" },
+  VID_008_PEN: { plan: p_VID_008_PEN as MixData["plan"], timing: t_VID_008 as MixData["timing"], audio: "audio/kisa/VID_008_kisa.mp3" },
   VID_008_SOFT: { plan: p_VID_008_SOFT as MixData["plan"], timing: t_VID_008 as MixData["timing"], audio: "audio/kisa/VID_008_kisa.mp3" },
 };

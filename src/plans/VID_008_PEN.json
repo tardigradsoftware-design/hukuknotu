@@ -1,0 +1,12 @@
+{
+  "id": "VID_008_PEN",
+  "base": "VID_008",
+  "accent": "#1D3A8A",
+  "mascot": "papyon",
+  "beats": [
+    { "at": "Bozulan", "st": "B", "sc": "note", "label": "Bozuldu mu?", "t": ["Telefon, bilgisayar", "yetkili servis", "“kullanıcı hatası” diyor"], "hi": 2 },
+    { "at": "yüksek", "st": "B", "sc": "steps", "label": "Dikkat!", "t": ["~yüksek tamir parası", "sakın ödeme"] },
+    { "at": "Kanuna", "st": "B", "sc": "steps", "label": "Kanun ne diyor?", "t": ["İlk 6 ay", "~hatayı sen kanıtlamazsın", "satıcı kanıtlar"] },
+    { "at": "Yorumlara", "st": "B", "sc": "note", "label": "hemen yaz!", "t": ["Yorumlara", "SERVİS yaz"], "hi": 1 }
+  ]
+}

@@ -142,13 +142,30 @@ export const Paper: React.FC<{ f: number }> = ({ f }) => (
     <div style={{ position: "absolute", left: 120, top: 0, bottom: 0, width: 3, background: "rgba(224,49,49,0.35)" }} />
   </AbsoluteFill>
 );
+/** "Kalemim çiziyor" izlenimi: aktif çizim/yazımın ucunda beliren küçük tükenmez kalem. */
+const Pen: React.FC<{ p: number; rot?: number }> = ({ p, rot = 52 }) =>
+  p > 0.015 && p < 0.99 ? (
+    <svg width="40" height="40" viewBox="0 0 40 40" style={{ position: "absolute", left: 0, top: "50%", transform: `translate(-6px,-50%) rotate(${rot}deg)`, pointerEvents: "none" }}>
+      <rect x="16" y="2" width="8" height="24" rx="3" fill="#1D3A8A" />
+      <path d="M16 26 L24 26 L20 36 Z" fill="#1A1A1A" />
+      <rect x="16" y="2" width="8" height="6" rx="2" fill="#E03131" />
+    </svg>
+  ) : null;
+
 const Hand: React.FC<{ p: number; size: number; c?: string; rot: number; hi?: number; children: string; strike?: number }> = ({ p, size, c = BLUE, rot, hi, children, strike }) => (
   <div style={{ position: "relative", transform: `rotate(${rot}deg)`, whiteSpace: "nowrap", display: "inline-block" }}>
     {hi !== undefined && <div style={{ position: "absolute", left: -14, right: -14, top: "38%", height: "52%", background: HI, transformOrigin: "left", transform: `scaleX(${hi}) skewX(-8deg)`, borderRadius: 6 }} />}
     <div style={{ position: "relative", fontFamily: HAND, fontWeight: 700, fontSize: size, lineHeight: 1.05, color: c, clipPath: `inset(-20% ${(1 - p) * 110 - 10}% -20% -5%)` }}>{children}</div>
+    <div style={{ position: "absolute", left: `${Math.min(100, p * 103)}%`, top: 0, bottom: 0 }}><Pen p={p} rot={44} /></div>
     {strike !== undefined && <div style={{ position: "absolute", left: -10, top: "52%", height: 8, borderRadius: 4, width: `${strike * 106}%`, background: "#E03131" }} />}
   </div>
 );
+/** Nokta dizisi üstünde p (0..1) ilerlemesine karşılık gelen konum + yön açısı */
+const tipOn = (pts: [number, number][], p: number) => {
+  const n = pts.length - 1, t = Math.min(0.999, Math.max(0, p)) * n, i = Math.min(n - 1, Math.floor(t)), f = t - i;
+  const [ax, ay] = pts[i], [bx, by] = pts[Math.min(n, i + 1)];
+  return { x: ax + (bx - ax) * f, y: ay + (by - ay) * f, rot: (Math.atan2(by - ay, bx - ax) * 180) / Math.PI };
+};
 
 const BNote: React.FC<SceneProps> = ({ b, f, ac, seed }) => {
   const lines = b.t ?? [];
@@ -201,11 +218,23 @@ const BSteps: React.FC<SceneProps> = ({ b, f, ac, seed }) => {
         })}
       </svg>
       {items.map((it, i) => {
-        const a = cue(b, i), off = it.startsWith("~");
+        const a = cue(b, i), off = it.startsWith("~"), y = top + i * gap;
+        const pBox = io(f, a - 6, a + 4), pMark = off ? io(f, a + 10, a + 18) : io(f, a + 8, a + 16);
+        const tip = pBox < 0.995
+          ? tipOn([[170, y], [266, y], [266, y + 96], [170, y + 96], [170, y]], pBox)
+          : off
+            ? tipOn([[182, y + 12], [254, y + 84], [254, y + 12], [182, y + 84]], pMark)
+            : tipOn([[184, y + 50], [212, y + 80], [262, y + 8]], pMark);
+        const penP = pBox < 0.995 ? pBox : pMark;
         return (
-          <div key={i} style={{ position: "absolute", left: 310, top: top + i * gap - 14 }}>
-            <Hand p={io(f, a - 2, a + 12, Easing.linear)} size={fit(clean(it), 104, 1400)} rot={j(`s${seed}${i}`, 3)} c={off ? GRAY : BLUE} strike={off ? io(f, a + 12, a + 20) : undefined}>{clean(it)}</Hand>
-          </div>
+          <React.Fragment key={i}>
+            {penP > 0.015 && penP < 0.985 && (
+              <div style={{ position: "absolute", left: tip.x, top: tip.y }}><Pen p={0.5} rot={tip.rot + 90} /></div>
+            )}
+            <div style={{ position: "absolute", left: 310, top: y - 14 }}>
+              <Hand p={io(f, a - 2, a + 12, Easing.linear)} size={fit(clean(it), 104, 1400)} rot={j(`s${seed}${i}`, 3)} c={off ? GRAY : BLUE} strike={off ? io(f, a + 12, a + 20) : undefined}>{clean(it)}</Hand>
+            </div>
+          </React.Fragment>
         );
       })}
     </AbsoluteFill>
