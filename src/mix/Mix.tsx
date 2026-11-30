@@ -9,24 +9,31 @@ import { FPS } from "../theme";
 import { Plan, resolve, Resolved, rnd, scaleWords, SPEED, SWord } from "./plan";
 import { INK, NEEDS_CAPTION, SCENES } from "./scenes";
 
-/** Sahne tipine göre maskot konumu/boyutu — Shorts güvenli alanı içinde (üst ~190, alt ~1620), tam görünür, kırpılmaz */
-const CORNER: Record<string, { x: number; y: number; s: number }> = {
-  A: { x: -300, y: 940, s: 0.92 }, B: { x: 300, y: 940, s: 0.88 }, E: { x: 0, y: 1040, s: 0.72 }, F: { x: -300, y: 940, s: 0.92 },
-};
+/** Anlatıcı maskot sabit bir köşede beklemez: her sahnede uygun bir duruş noktasına gezer.
+ * Havuzdaki noktaların hepsi güvenli alan içinde (üst ~190, alt ~1620), büyük ve belirgin. */
+const SPOTS: { x: number; y: number; s: number }[] = [
+  { x: -300, y: 900, s: 0.92 }, { x: 300, y: 900, s: 0.9 }, { x: 0, y: 980, s: 0.86 },
+  { x: -180, y: 1160, s: 0.8 }, { x: 220, y: 1160, s: 0.8 }, { x: 0, y: 760, s: 0.8 },
+];
 const GEST: Record<string, MCue["g"][]> = {
   hook: ["wave", "point"], not: ["stop", "shrug"], count: ["celebrate", "thumbs"],
   note: ["explain", "point"], steps: ["explain", "pointDown"], zoom: ["think", "explain"],
   phone: ["point", "explain"], cta: ["thumbs", "wave"],
 };
-const autoMascot = (beats: Resolved[]): MCue[] => {
+const autoMascot = (beats: Resolved[], seed: number): MCue[] => {
   const out: MCue[] = [];
-  beats.forEach((b) => {
-    const c = CORNER[b.st] ?? CORNER.A;
+  let lastI = -1;
+  beats.forEach((b, k) => {
+    // bir önceki duraktan farklı bir noktaya geç (gezinme hissi)
+    let i = Math.floor(rnd(seed, 50 + k) * SPOTS.length);
+    if (i === lastI) i = (i + 1) % SPOTS.length;
+    lastI = i;
+    const c = SPOTS[i];
     const gs = GEST[b.sc] ?? ["explain"];
     out.push({ at: b.from + 2, g: gs[0], e: "normal", x: c.x, y: c.y, s: c.s });
     if (gs[1] && b.to - b.from > 50) out.push({ at: b.from + Math.round((b.to - b.from) / 2), g: gs[1], e: "normal", x: c.x, y: c.y, s: c.s });
   });
-  if (beats.length) { const last = beats[beats.length - 1]; out.push({ at: last.to - 14, g: "wave", e: "mutlu", x: 0, y: 900, s: 1 }); }
+  if (beats.length) { const last = beats[beats.length - 1]; out.push({ at: last.to - 14, g: "wave", e: "mutlu", x: 0, y: 820, s: 1 }); }
   return out;
 };
 
@@ -138,7 +145,7 @@ export const Mix: React.FC<MixData> = ({ plan, timing, audio }) => {
       ))}
       <Caption words={words} beats={beats} ac={ac} />
       <Hud total={total} beats={beats} ac={ac} right={rnd(seed, 2) > 0.5} />
-      {plan.mascot !== undefined && <KalemActor cues={autoMascot(beats)} audio={audio} size={330} outfit={plan.mascot} />}
+      {plan.mascot !== undefined && <KalemActor cues={autoMascot(beats, seed)} audio={audio} size={330} outfit={plan.mascot} />}
       <Audio src={staticFile(audio)} playbackRate={SPEED} />
       <Sfx cues={autoCues(plan, beats)} master={0.3} />
     </AbsoluteFill>
