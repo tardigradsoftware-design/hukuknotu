@@ -9,6 +9,8 @@ import { VID_003_D } from "./shorts/VID_003_D";
 import { VID_003_E } from "./shorts/VID_003_E";
 import { VID_003_F } from "./shorts/VID_003_F";
 import { DURATION } from "./shorts/beats_003";
+import { DURATION as DURATION_005 } from "./shorts/beats_005";
+import { VID_005_B } from "./shorts/VID_005_B";
 import { FPS, H, W } from "./theme";
 import { KalemDemo } from "./shorts/KALEM_DEMO";
 import { KalemSheet, KalemSheet2, KalemSheet3, MascotSheet } from "./mascot/Sheet";
@@ -31,5 +33,6 @@ export const Root: React.FC = () => (
     <Composition id="KALEM-SHEET2" component={KalemSheet2} durationInFrames={1} fps={FPS} width={1320} height={1060} />
     <Composition id="KALEM-SHEET3" component={KalemSheet3} durationInFrames={1} fps={FPS} width={1300} height={640} />
     <Composition id="KALEM-DEMO" component={KalemDemo} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="VID-005-B" component={VID_005_B} durationInFrames={DURATION_005} fps={FPS} width={W} height={H} />
   </>
 );
