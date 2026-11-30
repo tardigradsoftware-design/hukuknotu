@@ -14,15 +14,15 @@ type Pose = { L: Hand; R: Hand; look: { x: number; y: number }; brow: number; ti
 const H = (x: number, y: number, r: number, s: Hand["s"]): Hand => ({ x, y, r, s });
 /** t: jest başlangıcından beri geçen kare */
 const POSES: Record<Gesture, (t: number) => Pose> = {
-  idle: (t) => ({ L: H(84, 420 + Math.sin(t / 14) * 6, -14, "yumruk"), R: H(306, 414 + Math.cos(t / 14) * 6, 12, "yumruk"), look: { x: 0, y: 0 }, brow: 0, tilt: 6 + Math.sin(t / 30) * 3, squash: 0, lift: 0 }),
-  wave: (t) => ({ L: H(56, 160, -10 + Math.sin(t / 3) * 24, "acik"), R: H(306, 414, 12, "yumruk"), look: { x: -0.2, y: 0 }, brow: 0.4, tilt: 10 + Math.sin(t / 6) * 3, squash: 0, lift: 0 }),
-  point: (t) => ({ L: H(90, 420, -14, "yumruk"), R: H(400 + Math.sin(t / 5) * 8, 250, -78, "isaret"), look: { x: 1, y: -0.1 }, brow: 0.3, tilt: -4, squash: 0, lift: 0 }),
-  pointDown: (t) => ({ L: H(90, 420, -14, "yumruk"), R: H(350, 470 + Math.sin(t / 5) * 10, 176, "isaret"), look: { x: 0.6, y: 1 }, brow: 0.2, tilt: 4, squash: 0, lift: 0 }),
-  shrug: (t) => ({ L: H(34, 262, -46, "acik"), R: H(366, 262, 46, "acik"), look: { x: 0, y: -0.3 }, brow: 1, tilt: 8 + Math.sin(t / 5) * 4, squash: Math.max(0, Math.sin(t / 4)) * 0.3, lift: 0 }),
-  stop: (t) => ({ L: H(90, 420, -14, "yumruk"), R: H(330, 190, 6, "acik"), look: { x: 0, y: 0 }, brow: -0.4, tilt: Math.sin(t / 3) * 6, squash: 0, lift: 0 }),
-  think: (t) => ({ L: H(150, 400, 30, "yumruk"), R: H(258, 226, -24, "yumruk"), look: { x: 0.7, y: -0.9 }, brow: 0.5, tilt: 10 + Math.sin(t / 10) * 2, squash: 0, lift: 0 }),
-  thumbs: (t) => ({ L: H(84, 420, -14, "yumruk"), R: H(340, 250 + Math.sin(t / 4) * 6, -6, "basparmak"), look: { x: -0.3, y: 0 }, brow: 0.3, tilt: 4, squash: 0, lift: 0 }),
-  celebrate: (t) => ({ L: H(46, 96, -24, "acik"), R: H(354, 96, 24, "acik"), look: { x: 0, y: -0.5 }, brow: 1, tilt: Math.sin(t / 4) * 6, squash: Math.max(0, -Math.sin(t / 3.5)) * 0.5, lift: Math.abs(Math.sin(t / 3.5)) * 40 }),
+  idle: (t) => ({ L: H(84, 420 + Math.sin(t / 14) * 6, 0, "yumruk"), R: H(306, 414 + Math.cos(t / 14) * 6, 0, "yumruk"), look: { x: 0, y: 0 }, brow: 0, tilt: 6 + Math.sin(t / 30) * 3, squash: 0, lift: 0 }),
+  wave: (t) => ({ L: H(56, 160, Math.sin(t / 3) * 20, "acik"), R: H(306, 414, 0, "yumruk"), look: { x: -0.2, y: 0 }, brow: 0.4, tilt: 10 + Math.sin(t / 6) * 3, squash: 0, lift: 0 }),
+  point: (t) => ({ L: H(90, 420, 0, "yumruk"), R: H(390 + Math.sin(t / 5) * 8, 260, -38, "isaret"), look: { x: 1, y: -0.1 }, brow: 0.3, tilt: -4, squash: 0, lift: 0 }),
+  pointDown: (t) => ({ L: H(90, 420, 0, "yumruk"), R: H(340, 480 + Math.sin(t / 5) * 10, 160, "isaret"), look: { x: 0.6, y: 1 }, brow: 0.2, tilt: 4, squash: 0, lift: 0 }),
+  shrug: (t) => ({ L: H(34, 270, -28, "acik"), R: H(366, 270, 28, "acik"), look: { x: 0, y: -0.3 }, brow: 1, tilt: 8 + Math.sin(t / 5) * 4, squash: Math.max(0, Math.sin(t / 4)) * 0.3, lift: 0 }),
+  stop: (t) => ({ L: H(90, 420, 0, "yumruk"), R: H(330, 190, 0, "acik"), look: { x: 0, y: 0 }, brow: -0.4, tilt: Math.sin(t / 3) * 6, squash: 0, lift: 0 }),
+  think: (t) => ({ L: H(150, 400, 20, "yumruk"), R: H(258, 226, -16, "yumruk"), look: { x: 0.7, y: -0.9 }, brow: 0.5, tilt: 10 + Math.sin(t / 10) * 2, squash: 0, lift: 0 }),
+  thumbs: (t) => ({ L: H(84, 420, 0, "yumruk"), R: H(340, 250 + Math.sin(t / 4) * 6, 0, "basparmak"), look: { x: -0.3, y: 0 }, brow: 0.3, tilt: 4, squash: 0, lift: 0 }),
+  celebrate: (t) => ({ L: H(46, 96, -18, "acik"), R: H(354, 96, 18, "acik"), look: { x: 0, y: -0.5 }, brow: 1, tilt: Math.sin(t / 4) * 6, squash: Math.max(0, -Math.sin(t / 3.5)) * 0.5, lift: Math.abs(Math.sin(t / 3.5)) * 40 }),
   slam: (t) => {
     const d = interpolate(t, [0, 6], [0, 1], { extrapolateRight: "clamp", easing: Easing.in(Easing.quad) });
     return { L: H(90, 420, -14, "yumruk"), R: H(330, 120 + d * 320, 10, "yumruk"), look: { x: 0.5, y: 0.6 * d }, brow: -0.6, tilt: -6 + d * 10, squash: t >= 6 && t < 12 ? 0.6 : 0, lift: 0 };
