@@ -75,13 +75,13 @@
    "i": 2,
    "w": "çekerken",
    "start": 1.38,
-   "end": 1.9,
+   "end": 1.92,
    "block": 0
   },
   {
    "i": 3,
    "w": "kesilen",
-   "start": 1.9,
+   "start": 1.92,
    "end": 2.34,
    "block": 0
   },
@@ -124,13 +124,13 @@
    "i": 9,
    "w": "aslında",
    "start": 4.793,
-   "end": 5.26,
+   "end": 5.24,
    "block": 1
   },
   {
    "i": 10,
    "w": "yasal",
-   "start": 5.26,
+   "start": 5.24,
    "end": 5.7,
    "block": 1
   },
@@ -215,13 +215,13 @@
    "i": 22,
    "w": "sonra",
    "start": 10.74,
-   "end": 11.14,
+   "end": 11.16,
    "block": 3
   },
   {
    "i": 23,
    "w": "şubeye",
-   "start": 11.14,
+   "start": 11.16,
    "end": 11.76,
    "block": 3
   },
@@ -320,13 +320,13 @@
    "i": 37,
    "w": "kredi",
    "start": 18.401,
-   "end": 18.78,
+   "end": 18.8,
    "block": 7
   },
   {
    "i": 38,
    "w": "hayat",
-   "start": 18.78,
+   "start": 18.8,
    "end": 19.08,
    "block": 7
   },

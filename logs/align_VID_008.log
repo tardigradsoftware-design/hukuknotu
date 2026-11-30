@@ -1,14 +1,6 @@
-VID_008: eşleşme %100
-  0.27-  1.49  Bozulan telefonuna,
-  1.62-  3.95  bilgisayarına veya beyaz eşyana
-  4.12-  5.06  yetkili servis
-  5.24-  8.89  'kullanıcı hatası' deyip senden yüksek tamir parası istiyorsa
-  9.02-  9.75  sakın ödeme.
- 10.02- 11.04  Kanuna göre
- 11.20- 12.90  ilk 6 ayda bozulan üründe
- 13.10- 15.80  hatayı senin yaptığını satıcı kanıtlamak zorunda.
- 16.11- 16.95  Yorumlara
- 17.07- 17.90  SERVİS yaz,
- 18.17- 19.49  ücretsiz sıfır cihaz
- 19.62- 21.49  veya para iadesi alma rehberini
- 21.62- 22.40  hemen göndereyim.
+VID_008: eşleşme %30
+UYARI: metin/ses uyuşmazlığı olabilir
+ASR: Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim. Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim. Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim. Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim. Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim. Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim. Altyazı M .K.
+  0.00-  1.49  Bozulan telefonuna, bilgisayarına veya beyaz eşyana yetkili servis 'kullanıcı hatası'
+  1.62-  5.06  deyip senden yüksek tamir parası istiyorsa sakın ödeme. Kanuna göre ilk 6 ayda bozulan üründe hatayı senin yaptığını satıcı kanıtlamak zorunda.
+  5.24- 22.40  Yorumlara SERVİS yaz, ücretsiz sıfır cihaz veya para iadesi alma rehberini hemen göndereyim.

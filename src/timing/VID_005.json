@@ -129,13 +129,13 @@
    "i": 8,
    "w": "hemen",
    "start": 4.223,
-   "end": 4.54,
+   "end": 4.52,
    "block": 1
   },
   {
    "i": 9,
    "w": "ödeme.",
-   "start": 4.54,
+   "start": 4.52,
    "end": 5.276,
    "block": 1
   },
@@ -164,20 +164,20 @@
    "i": 13,
    "w": "gibi",
    "start": 6.96,
-   "end": 7.18,
+   "end": 7.2,
    "block": 2
   },
   {
    "i": 14,
    "w": "gösterir",
-   "start": 7.18,
-   "end": 7.64,
+   "start": 7.2,
+   "end": 7.66,
    "block": 2
   },
   {
    "i": 15,
    "w": "ama",
-   "start": 7.64,
+   "start": 7.66,
    "end": 7.848,
    "block": 2
   },
@@ -199,20 +199,20 @@
    "i": 18,
    "w": "kuruş",
    "start": 9.108,
-   "end": 9.4,
+   "end": 9.42,
    "block": 4
   },
   {
    "i": 19,
    "w": "ödemeden",
-   "start": 9.4,
-   "end": 9.88,
+   "start": 9.42,
+   "end": 9.9,
    "block": 4
   },
   {
    "i": 20,
    "w": "çıkabileceğin",
-   "start": 9.88,
+   "start": 9.9,
    "end": 10.78,
    "block": 4
   },
@@ -283,13 +283,13 @@
    "i": 30,
    "w": "hakkından",
    "start": 14.116,
-   "end": 14.46,
+   "end": 14.48,
    "block": 6
   },
   {
    "i": 31,
    "w": "vazgeçiyor.",
-   "start": 14.46,
+   "start": 14.48,
    "end": 14.978,
    "block": 6
   },
