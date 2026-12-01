@@ -11,6 +11,8 @@ import { VID_003_D } from "./shorts/VID_003_D";
 import { VID_003_E } from "./shorts/VID_003_E";
 import { VID_003_F } from "./shorts/VID_003_F";
 import { DURATION } from "./shorts/beats_003";
+import { DURATION as DURATION_005 } from "./shorts/beats_005";
+import { VID_005_B } from "./shorts/VID_005_B";
 import { FPS, H, W } from "./theme";
 import { KalemDemo } from "./shorts/KALEM_DEMO";
 import { Mix, mixDuration } from "./mix/Mix";
@@ -40,5 +42,6 @@ export const Root: React.FC = () => (
     ))}
     <Composition id="VID-008" component={VID_008} durationInFrames={VID_008_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="KALEM-DEMO" component={KalemDemo} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="VID-005-B" component={VID_005_B} durationInFrames={DURATION_005} fps={FPS} width={W} height={H} />
   </>
 );
