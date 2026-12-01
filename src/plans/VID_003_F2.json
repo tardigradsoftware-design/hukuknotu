@@ -1,0 +1,81 @@
+{
+  "id": "VID_003_F2",
+  "base": "VID_003",
+  "accent": "#17C381",
+  "mascot": "yok",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "F",
+      "sc": "phone",
+      "label": "TEMSİLİ",
+      "title": "Kredi başvurusu",
+      "rows": [
+        [
+          "Tutar",
+          "₺250.000"
+        ],
+        [
+          "Vade",
+          "36 ay"
+        ]
+      ]
+    },
+    {
+      "at": "kesilen",
+      "st": "F",
+      "sc": "phone",
+      "label": "KESİNTİ",
+      "title": "Ödeme planı",
+      "rows": [
+        [
+          "Hayat sigortası",
+          "binlerce ₺",
+          "!"
+        ],
+        [
+          "Zorunlu mu?",
+          "Hayır"
+        ]
+      ]
+    },
+    {
+      "at": "Banka",
+      "st": "F",
+      "sc": "phone",
+      "label": "ALGI",
+      "title": "Banka mesajı",
+      "rows": [
+        [
+          "“Mecburi”",
+          "gerçek değil",
+          "!"
+        ]
+      ]
+    },
+    {
+      "at": "şubeye",
+      "st": "F",
+      "sc": "phone",
+      "label": "YÖNTEM",
+      "title": "İptal ekranı",
+      "rows": [
+        [
+          "Şubeye git",
+          "gerek yok"
+        ],
+        [
+          "İptal et",
+          "✓",
+          "!"
+        ]
+      ]
+    },
+    {
+      "at": "Yorumlara",
+      "st": "F",
+      "sc": "cta",
+      "word": "SİGORTA"
+    }
+  ]
+}

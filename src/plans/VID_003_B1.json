@@ -1,0 +1,76 @@
+{
+  "id": "VID_003_B1",
+  "base": "VID_003",
+  "accent": "#1D3A8A",
+  "mascot": "papyon",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "B",
+      "sc": "note",
+      "label": "Kredi notu",
+      "t": [
+        "Bankadan kredi",
+        "çekerken",
+        "kesilen sigorta"
+      ],
+      "hi": 2
+    },
+    {
+      "at": "aslında",
+      "st": "B",
+      "sc": "steps",
+      "label": "Gerçek mi?",
+      "t": [
+        "aslında yasal",
+        "~zorunlu değil"
+      ]
+    },
+    {
+      "at": "Banka",
+      "st": "B",
+      "sc": "note",
+      "label": "dikkat!",
+      "t": [
+        "Banka sana",
+        "“mecburi”",
+        "gösterse de"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "krediyi",
+      "st": "B",
+      "sc": "steps",
+      "label": "Ne yapmalı?",
+      "t": [
+        "Krediyi al",
+        "~şubeye git",
+        "poliçeyi iptal et"
+      ]
+    },
+    {
+      "at": "paranı",
+      "st": "B",
+      "sc": "note",
+      "label": "sonuç",
+      "t": [
+        "paranı",
+        "kuruşu kuruşuna",
+        "geri al"
+      ],
+      "hi": 2
+    },
+    {
+      "at": "Yorumlara",
+      "st": "B",
+      "sc": "note",
+      "label": "yaz!",
+      "t": [
+        "Yorumlara",
+        "SİGORTA yaz"
+      ],
+      "hi": 1
+    }
+  ]
+}

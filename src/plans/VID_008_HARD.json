@@ -1,0 +1,13 @@
+{
+  "id": "VID_008_HARD",
+  "base": "VID_008",
+  "accent": "#5B5BF7",
+  "mascot": "kep",
+  "transition": "hard",
+  "beats": [
+    { "at": "Bozulan", "st": "F", "sc": "phone", "label": "TEMSİLİ SERVİS", "title": "Arıza kaydı", "rows": [["Cihaz", "Telefon"], ["Beyan", "“kullanıcı hatası”", "!"]] },
+    { "at": "yetkili", "st": "A", "sc": "not", "label": "DİKKAT", "t": ["yüksek tamir", "parası istiyorsa"], "big": "ÖDEME", "neg": "YAPMA." },
+    { "at": "Kanuna", "st": "B", "sc": "steps", "label": "Kanun ne diyor?", "t": ["İlk 6 ay", "~sen kanıtlama", "Satıcı kanıtlar"] },
+    { "at": "Yorumlara", "st": "F", "sc": "cta", "word": "SERVİS" }
+  ]
+}

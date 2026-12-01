@@ -1,0 +1,90 @@
+{
+  "id": "VID_003_F1",
+  "base": "VID_003",
+  "accent": "#5B5BF7",
+  "mascot": "kep",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "F",
+      "sc": "phone",
+      "label": "TEMSİLİ BANKA",
+      "title": "Kredi özeti",
+      "rows": [
+        [
+          "Kredi tutarı",
+          "₺250.000"
+        ],
+        [
+          "Masraf",
+          "₺1.250"
+        ],
+        [
+          "Hayat sigortası",
+          "binlerce ₺",
+          "!"
+        ]
+      ]
+    },
+    {
+      "at": "hayat",
+      "st": "F",
+      "sc": "phone",
+      "label": "SÖZLEŞME",
+      "title": "Sigorta kaydı",
+      "rows": [
+        [
+          "Tür",
+          "Hayat sigortası"
+        ],
+        [
+          "Zorunluluk",
+          "YOK",
+          "!"
+        ]
+      ]
+    },
+    {
+      "at": "krediyi",
+      "st": "F",
+      "sc": "phone",
+      "label": "İŞLEM",
+      "title": "İptal talebi",
+      "rows": [
+        [
+          "Şubeye git",
+          "gerek yok"
+        ],
+        [
+          "Online iptal",
+          "✓ onaylandı",
+          "!"
+        ]
+      ]
+    },
+    {
+      "at": "paranı",
+      "st": "F",
+      "sc": "phone",
+      "label": "İADE",
+      "title": "Hesap hareketi",
+      "rows": [
+        [
+          "İade tutarı",
+          "₺1.250",
+          "!"
+        ],
+        [
+          "Durum",
+          "tamamlandı"
+        ]
+      ]
+    },
+    {
+      "at": "Yorumlara",
+      "st": "F",
+      "sc": "cta",
+      "word": "SİGORTA"
+    }
+  ]
+}

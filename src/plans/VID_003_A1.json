@@ -1,0 +1,88 @@
+{
+  "id": "VID_003_A1",
+  "base": "VID_003",
+  "accent": "#FF2D20",
+  "mascot": "kep",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "A",
+      "sc": "hook",
+      "label": "KREDİ",
+      "t": [
+        "Bankadan",
+        "kredi",
+        "çekerken"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "kesilen",
+      "st": "A",
+      "sc": "hook",
+      "label": "KESİNTİ",
+      "t": [
+        "kesilen",
+        "binlerce",
+        "liralık"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "hayat",
+      "st": "A",
+      "sc": "not",
+      "label": "GERÇEK",
+      "t": [
+        "hayat sigortası",
+        "aslında"
+      ],
+      "big": "ZORUNLU",
+      "neg": "DEĞİL."
+    },
+    {
+      "at": "Banka",
+      "st": "A",
+      "sc": "hook",
+      "label": "ALGI",
+      "t": [
+        "Banka sana",
+        "“mecburi”",
+        "gibi gösterse"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "krediyi",
+      "st": "A",
+      "sc": "hook",
+      "label": "SÜREÇ",
+      "t": [
+        "krediyi al",
+        "şubeye gitme",
+        "iptal et"
+      ],
+      "hi": 2
+    },
+    {
+      "at": "paranı",
+      "st": "A",
+      "sc": "count",
+      "label": "İADE",
+      "n": 100,
+      "unit": "%"
+    },
+    {
+      "at": "Yorumlara",
+      "st": "A",
+      "sc": "hook",
+      "label": "ÇAĞRI",
+      "t": [
+        "Yorumlara",
+        "SİGORTA",
+        "yaz."
+      ],
+      "hi": 1
+    }
+  ]
+}

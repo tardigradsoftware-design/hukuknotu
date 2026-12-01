@@ -1,0 +1,74 @@
+{
+  "id": "VID_003_B2",
+  "base": "VID_003",
+  "accent": "#E03131",
+  "mascot": "yok",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "B",
+      "sc": "steps",
+      "label": "Olay ne?",
+      "t": [
+        "Bankadan kredi",
+        "hayat sigortası kesildi"
+      ]
+    },
+    {
+      "at": "aslında",
+      "st": "B",
+      "sc": "note",
+      "label": "önemli",
+      "t": [
+        "yasal olarak",
+        "zorunlu değil"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "gösterse",
+      "st": "B",
+      "sc": "note",
+      "label": "dikkat!",
+      "t": [
+        "banka",
+        "“mecburi”",
+        "gösterse de"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "sonra",
+      "st": "B",
+      "sc": "steps",
+      "label": "3 adım",
+      "t": [
+        "krediyi al",
+        "~şubeye gitme",
+        "poliçeyi iptal"
+      ]
+    },
+    {
+      "at": "kuruşuna",
+      "st": "B",
+      "sc": "note",
+      "label": "sonuç",
+      "t": [
+        "kuruşu kuruşuna",
+        "geri alırsın"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "Yorumlara",
+      "st": "B",
+      "sc": "note",
+      "label": "hemen yaz",
+      "t": [
+        "Yorumlara",
+        "SİGORTA yaz"
+      ],
+      "hi": 1
+    }
+  ]
+}

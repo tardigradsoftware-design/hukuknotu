@@ -1,0 +1,74 @@
+{
+  "id": "VID_003_E1",
+  "base": "VID_003",
+  "accent": "#2F6BFF",
+  "mascot": "kep",
+  "beats": [
+    {
+      "at": "Bankadan",
+      "st": "E",
+      "sc": "zoom",
+      "label": "KONU",
+      "t": [
+        "Bankadan kredi",
+        "hayat sigortası"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "aslında",
+      "st": "E",
+      "sc": "zoom",
+      "label": "GERÇEK",
+      "t": [
+        "yasal olarak",
+        "ZORUNLU DEĞİL"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "Banka",
+      "st": "E",
+      "sc": "zoom",
+      "label": "ALGI",
+      "t": [
+        "“mecburi”",
+        "gibi gösterir"
+      ],
+      "hi": 0
+    },
+    {
+      "at": "şubeye",
+      "st": "E",
+      "sc": "zoom",
+      "label": "YÖNTEM",
+      "t": [
+        "şubeye gitmeden",
+        "poliçe iptal"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "paranı",
+      "st": "E",
+      "sc": "zoom",
+      "label": "SONUÇ",
+      "t": [
+        "kuruşu kuruşuna",
+        "geri alırsın"
+      ],
+      "hi": 1
+    },
+    {
+      "at": "Yorumlara",
+      "st": "E",
+      "sc": "zoom",
+      "label": "ÇAĞRI",
+      "t": [
+        "Yorumlara",
+        "SİGORTA yaz"
+      ],
+      "hi": 1
+    }
+  ]
+}
